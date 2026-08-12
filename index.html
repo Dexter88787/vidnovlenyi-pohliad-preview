@@ -1486,10 +1486,13 @@
     }
 
     .quiz-panel {
-      border: 1px solid var(--line-strong);
+      border: 1px solid rgb(62 55 46 / 0.42);
       border-radius: 0.46rem;
       background: rgb(252 250 245 / 0.88);
-      box-shadow: var(--shadow);
+      box-shadow:
+        0 0 0 3px rgb(144 122 93 / 0.075),
+        0 1.35rem 3.6rem rgb(69 56 39 / 0.14),
+        inset 0 1px 0 rgb(255 255 255 / 0.86);
     }
 
     .quiz-topline {
@@ -3085,8 +3088,22 @@
 
       function focusActiveQuiz() {
         const target = state.route ? screens.result : screens[state.screen];
-        document.getElementById('quiz').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
-        window.setTimeout(() => focusScreen(target), reduceMotion.matches ? 0 : 220);
+        const quiz = document.getElementById('quiz');
+        const header = document.querySelector('.site-header');
+        const quizRect = quiz.getBoundingClientRect();
+        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+        const safeTop = Math.max(headerBottom + 16, 16);
+        const safeBottom = 16;
+        const availableHeight = window.innerHeight - safeTop - safeBottom;
+        const quizDocumentTop = window.scrollY + quizRect.top;
+        const centeredOffset = Math.max((availableHeight - quizRect.height) / 2, 0);
+        const scrollTop = Math.max(quizDocumentTop - safeTop - centeredOffset, 0);
+
+        window.scrollTo({
+          top: scrollTop,
+          behavior: reduceMotion.matches ? 'auto' : 'smooth'
+        });
+        window.setTimeout(() => focusScreen(target), reduceMotion.matches ? 0 : 320);
       }
 
       document.getElementById('header-quiz-action').addEventListener('click', focusActiveQuiz);
