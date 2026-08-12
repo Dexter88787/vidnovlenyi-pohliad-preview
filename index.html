@@ -1752,49 +1752,56 @@
     .phone-control {
       position: relative;
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-columns: 7.15rem minmax(0, 1fr);
+      align-items: stretch;
       overflow: visible;
-      border: 1px solid rgb(98 81 61 / 0.3);
-      border-radius: 0.7rem;
-      background: rgb(252 250 245 / 0.88);
-      box-shadow: 0 0.45rem 1.3rem rgb(69 56 39 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9);
-      transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease), background-color 220ms var(--ease);
+      min-height: 3.65rem;
+      border: 1px solid rgb(98 81 61 / 0.34);
+      border-radius: 0.78rem;
+      background: rgb(252 250 245 / 0.92);
+      box-shadow: 0 0.35rem 1rem rgb(69 56 39 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.92);
+      transition: border-color 240ms var(--ease), box-shadow 240ms var(--ease), background-color 240ms var(--ease);
     }
 
     .phone-control:focus-within {
-      border-color: #8f7457;
+      border-color: #9a8064;
       background: var(--paper);
-      box-shadow: 0 0 0 3px rgb(143 116 87 / 0.12), 0 0.7rem 1.8rem rgb(69 56 39 / 0.09);
+      box-shadow: 0 0 0 3px rgb(154 128 100 / 0.14), 0 0.7rem 1.7rem rgb(69 56 39 / 0.08);
     }
 
-    .country-picker { position: relative; z-index: 6; }
+    .country-picker {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      min-width: 0;
+    }
 
     .country-trigger {
-      min-width: 6.7rem;
-      min-height: 3.25rem;
+      width: 100%;
+      min-width: 0;
+      min-height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.55rem;
       border: 0;
       border-right: 1px solid rgb(98 81 61 / 0.22);
-      border-radius: 0.65rem 0 0 0.65rem;
-      padding: 0.72rem 0.8rem;
-      background: #eee6da;
+      border-radius: 0.72rem 0 0 0.72rem;
+      padding: 0.78rem 0.9rem;
+      background: #eee7dd;
       color: var(--ink);
       font: inherit;
       font-size: 0.9rem;
       font-weight: 650;
       cursor: pointer;
-      transition: background-color 200ms var(--ease), color 200ms var(--ease);
+      transition: background-color 220ms var(--ease), color 220ms var(--ease);
     }
 
     .country-trigger:hover,
     .country-picker.is-open .country-trigger { background: #e3d7c7; }
 
     .country-trigger:focus-visible {
-      outline: 2px solid #8f7457;
-      outline-offset: -2px;
+      outline: none;
     }
 
     .country-chevron {
@@ -1865,14 +1872,18 @@
 
     .phone-control .text-input {
       min-width: 0;
-      min-height: 3.5rem;
-      border-radius: 0 0.65rem 0.65rem 0;
+      min-height: 100%;
+      border-radius: 0 0.72rem 0.72rem 0;
       background: transparent;
       box-shadow: none;
       font-variant-numeric: tabular-nums;
     }
 
-    .phone-control .text-input:focus { box-shadow: none; }
+    .phone-control .text-input:focus,
+    .phone-control .text-input:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
 
     .photo-ribbon {
       position: relative;
