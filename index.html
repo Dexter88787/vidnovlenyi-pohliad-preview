@@ -3,3376 +3,490 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Три короткі питання про зону очей, персональний напрямок і особиста консультація з Анею-Марією у Кракові.">
+  <meta name="description" content="Консультація Анни-Марії щодо темних кіл, сухості, дрібних зморшок та втомленого вигляду зони очей у Кракові.">
   <meta name="color-scheme" content="light">
-  <title>Відновлений погляд | Аня-Марія, косметолог у Кракові</title>
+  <title>Відновлений погляд | Анна-Марія, косметолог у Кракові</title>
   <style>
+    @font-face { font-family: "e-Ukraine Head"; src: url("landing-references/assets/fonts/e-ukraine-head-regular.otf") format("opentype"); font-display: swap; }
+    @font-face { font-family: "e-Ukraine Head"; src: url("landing-references/assets/fonts/e-ukraine-head-medium.otf") format("opentype"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Public Sans"; src: url("landing-references/assets/fonts/public-sans-400.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Public Sans"; src: url("landing-references/assets/fonts/public-sans-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
     :root {
-      color-scheme: light;
-      --canvas: #f1ece3;
-      --paper: #fcfaf5;
-      --paper-deep: #e8dfd1;
-      --ink: #1d1c19;
-      --graphite: #36332e;
-      --muted: #6c675f;
-      --line: rgb(62 55 46 / 0.14);
-      --line-strong: rgb(62 55 46 / 0.3);
-      --control-line: rgb(62 55 46 / 0.36);
-      --soft: #ebe4d9;
-      --accent: #907a5d;
-      --accent-soft: #d8c8b0;
-      --error: #8d2f2b;
-      --focus: #66513a;
-      --radius-shell: 2rem;
-      --radius-control: 1rem;
-      --shadow: 0 2rem 5.5rem rgb(69 56 39 / 0.13);
-      --shadow-soft: 0 1.1rem 3rem rgb(69 56 39 / 0.08);
-      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      --sans: "Avenir Next", "Segoe UI Variable", "Segoe UI", sans-serif;
-      --ease: cubic-bezier(0.32, 0.72, 0, 1);
-      --container: 76rem;
+      --canvas: #f2ede5;
+      --paper: #fbf8f2;
+      --paper-deep: #e7ddd0;
+      --ink: #1b1a18;
+      --muted: #6b655d;
+      --line: rgb(45 40 34 / 0.18);
+      --line-strong: rgb(45 40 34 / 0.5);
+      --accent: #8d7255;
+      --accent-dark: #6f573f;
+      --accent-red: #a85b51;
+      --focus: #5c4935;
+      --radius: 1rem;
+      --shadow: 0 1.5rem 4rem rgb(68 53 34 / 0.1);
+      --sans: "Public Sans", system-ui, sans-serif;
+      --display: "e-Ukraine Head", "Arial Narrow", sans-serif;
+      --container: 74rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 6rem;
-      background: var(--canvas);
-    }
-
-    body {
-      margin: 0;
-      min-width: 320px;
-      background: var(--canvas);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 1rem;
-      line-height: 1.62;
-      text-rendering: optimizeLegibility;
-      overflow-x: clip;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
-    }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; background: var(--canvas); }
+    body { margin: 0; min-width: 320px; overflow-x: clip; background: var(--canvas); color: var(--ink); font: 1rem/1.58 var(--sans); }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 30; opacity: .025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitchTiles'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
     button, input { font: inherit; }
-
-    button { touch-action: manipulation; }
-
+    button, a { -webkit-tap-highlight-color: transparent; }
     a { color: inherit; }
-
+    img { display: block; max-width: 100%; }
     [hidden] { display: none !important; }
-
-    .skip-link {
-      position: fixed;
-      inset: 0 auto auto 1rem;
-      z-index: 20;
-      padding: 0.75rem 1rem;
-      background: var(--ink);
-      color: var(--paper);
-      transform: translateY(-140%);
-      transition: transform 160ms var(--ease);
-    }
-
-    .skip-link:focus { transform: translateY(1rem); }
-
-    .shell {
-      width: min(calc(100% - 2rem), var(--container));
-      margin-inline: auto;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0.65rem;
-      z-index: 10;
-      min-height: 4.6rem;
-      pointer-events: none;
-    }
-
-    .header-inner {
-      min-height: 4.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.45rem 0.55rem 0.45rem 1.25rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--paper);
-      box-shadow: 0 0.8rem 2.5rem rgb(70 57 39 / 0.1);
-      pointer-events: auto;
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 0.7rem;
-      min-width: 0;
-    }
-
-    .brand strong {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-    }
-
-    .brand span {
-      color: var(--muted);
-      font-size: 0.875rem;
-      white-space: nowrap;
-    }
-
-    .button {
-      min-height: 3rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border: 1px solid rgb(255 255 255 / 0.1);
-      border-radius: 999px;
-      padding: 0.72rem 1.2rem;
-      background: var(--ink);
-      color: var(--paper);
-      cursor: pointer;
-      font-weight: 650;
-      line-height: 1.2;
-      text-decoration: none;
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0.65rem 1.6rem rgb(29 28 25 / 0.14);
-      transition: background-color 260ms var(--ease), color 260ms var(--ease), transform 220ms var(--ease), box-shadow 260ms var(--ease);
-    }
-
-    .button:hover {
-      background: var(--graphite);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0.85rem 2rem rgb(29 28 25 / 0.18);
-      transform: translateY(-1px);
-    }
-    .button:active { transform: scale(0.98); }
-    .button:disabled { cursor: not-allowed; opacity: 0.55; }
-
-    .button.secondary {
-      border-color: var(--control-line);
-      background: transparent;
-      color: var(--ink);
-    }
-
-    .button.secondary:hover {
-      border-color: var(--ink);
-      background: var(--soft);
-    }
-
-    .button.text-action {
-      min-height: 2.75rem;
-      border-color: transparent;
-      border-radius: 0;
-      padding-inline: 0;
-      background: transparent;
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--line-strong);
-      text-underline-offset: 0.3em;
-    }
-
-    .button.text-action:hover {
-      background: transparent;
-      text-decoration-color: var(--ink);
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 3px;
-    }
-
-    .hero {
-      position: relative;
-      min-height: calc(100dvh - 5rem);
-      display: grid;
-      align-items: center;
-      padding: clamp(2.75rem, 6vw, 6rem) 0 clamp(4.5rem, 8vw, 8rem);
-      overflow: clip;
-    }
-
-    .hero-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 5.2fr) minmax(31rem, 6.8fr);
-      align-items: center;
-      gap: clamp(2rem, 5vw, 5rem);
-    }
-
-    .hero-copy {
-      position: relative;
-      z-index: 2;
-      padding: 1rem 0 2rem;
-      animation: hero-copy-in 760ms var(--ease) both;
-    }
-
-    .context-line {
-      width: fit-content;
-      margin: 0 0 1.35rem;
-      padding: 0.38rem 0.72rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgb(252 250 245 / 0.56);
-      color: var(--graphite);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    h1, h2, h3, p { overflow-wrap: anywhere; }
-
-    h1 {
-      max-width: 10ch;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(3.5rem, 6.8vw, 6.7rem);
-      font-weight: 500;
-      letter-spacing: -0.055em;
-      line-height: 0.91;
-      text-wrap: balance;
-    }
-
-    .hero-lead {
-      max-width: 31rem;
-      margin: 1.75rem 0 0;
-      color: var(--graphite);
-      font-size: clamp(1.08rem, 1.8vw, 1.3rem);
-      line-height: 1.55;
-      text-wrap: pretty;
-    }
-
-    .hero-note {
-      max-width: 31rem;
-      margin: 1.15rem 0 0;
-      padding-left: 1rem;
-      border-left: 2px solid var(--accent-soft);
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .pilot-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      margin: 0 0 0.85rem;
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 760;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .pilot-line::before {
-      content: "";
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 0.25rem rgb(144 122 93 / 0.12);
-    }
-
-    .market-anchor {
-      max-width: 32rem;
-      margin-top: 1.2rem;
-      padding: 1rem 1.05rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-control);
-      background: rgb(252 250 245 / 0.66);
-    }
-
-    .market-anchor strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      font-weight: 600;
-      line-height: 1.25;
-    }
-
-    .market-anchor p {
-      margin: 0.35rem 0 0;
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.48;
-    }
-
-    .market-anchor a { text-underline-offset: 0.2em; }
-
-    .hero-media-stack {
-      position: relative;
-      z-index: 2;
-      min-width: 0;
-    }
-
-    .photo-slot { min-width: 0; margin: 0; }
-
-    .photo-frame {
-      position: relative;
-      overflow: hidden;
-      border-radius: 1.65rem;
-      background: #d9d0c2;
-      box-shadow: var(--shadow-soft), inset 0 0 0 1px rgb(255 255 255 / 0.62);
-    }
-
-    .photo-frame picture,
-    .photo-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .photo-frame img {
-      object-fit: cover;
-      object-position: var(--photo-position, 50% 38%);
-    }
-
-    .photo-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: clamp(1.15rem, 3vw, 1.7rem);
-      color: var(--graphite);
-      background-color: #ded5c8;
-      box-shadow: inset 0 0 0 1px rgb(68 58 47 / 0.12);
-    }
-
-    .photo-placeholder::before,
-    .photo-placeholder::after {
-      content: "";
-      position: absolute;
-      width: 3rem;
-      height: 3rem;
-      pointer-events: none;
-    }
-
-    .photo-placeholder::before {
-      top: 0.8rem;
-      left: 0.8rem;
-      border-top: 1px solid rgb(68 58 47 / 0.32);
-      border-left: 1px solid rgb(68 58 47 / 0.32);
-    }
-
-    .photo-placeholder::after {
-      right: 0.8rem;
-      bottom: 0.8rem;
-      border-right: 1px solid rgb(68 58 47 / 0.32);
-      border-bottom: 1px solid rgb(68 58 47 / 0.32);
-    }
-
-    .photo-placeholder svg {
-      width: min(46%, 10rem);
-      height: auto;
-      align-self: center;
-      color: var(--accent);
-      opacity: 0.7;
-    }
-
-    .photo-placeholder-copy {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      gap: 0.25rem;
-      max-width: 24rem;
-    }
-
-    .photo-placeholder-copy strong {
-      font-family: var(--serif);
-      font-size: clamp(1.2rem, 3vw, 1.65rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.05;
-    }
-
-    .photo-placeholder-copy span {
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.45;
-    }
-
-    .photo-slot figcaption {
-      margin-top: 0.65rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-      line-height: 1.45;
-    }
-
-    .hero-photo .photo-frame { aspect-ratio: 16 / 10; }
-
-    .hero-photo .photo-placeholder {
-      justify-content: flex-end;
-      padding-right: 42%;
-      background-color: #d7cdbf;
-    }
-
-    .hero-photo .photo-placeholder svg {
-      position: absolute;
-      right: 7%;
-      bottom: 10%;
-      width: 38%;
-      max-width: 12rem;
-    }
-
-    .quiz-shell {
-      position: relative;
-      z-index: 2;
-      min-width: 0;
-      width: min(92%, 39rem);
-      margin: -9.5rem 1.1rem 0 auto;
-      padding: 0.48rem;
-      border: 1px solid rgb(255 255 255 / 0.68);
-      border-radius: calc(var(--radius-shell) + 0.48rem);
-      background: rgb(97 82 61 / 0.09);
-      box-shadow: var(--shadow), inset 0 1px 0 rgb(255 255 255 / 0.62);
-      animation: quiz-shell-in 820ms 80ms var(--ease) both;
-    }
-
-    .quiz-panel {
-      min-width: 0;
-      scroll-margin-top: 5.25rem;
-      border: 1px solid rgb(255 255 255 / 0.74);
-      border-radius: var(--radius-shell);
-      background: var(--paper);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
-      overflow: clip;
-    }
-
-    .quiz-topline {
-      min-height: 3.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.9rem 1.4rem;
-      border-bottom: 1px solid var(--line);
-      background: rgb(235 228 217 / 0.42);
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .quiz-topline strong { color: var(--ink); }
-
-    .quiz-screen {
-      min-height: 32rem;
-      padding: clamp(1.5rem, 3vw, 2.65rem);
-    }
-
-    .quiz-screen:not([hidden]) { animation: quiz-screen-in 360ms var(--ease) both; }
-
-    .quiz-screen h2 {
-      max-width: 19ch;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 3vw, 2.55rem);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      text-wrap: balance;
-    }
-
-    .question-help {
-      margin: 0.75rem 0 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .options {
-      display: grid;
-      gap: 0.75rem;
-      margin-top: 1.65rem;
-    }
-
-    .option {
-      width: 100%;
-      min-height: 4rem;
-      display: grid;
-      grid-template-columns: 1.8rem minmax(0, 1fr);
-      align-items: center;
-      gap: 0.9rem;
-      border: 0;
-      border-radius: var(--radius-control);
-      padding: 0.95rem 1.05rem;
-      background: #fffdfa;
-      color: var(--ink);
-      cursor: pointer;
-      text-align: left;
-      box-shadow: inset 0 0 0 1px var(--control-line), 0 0.45rem 1.35rem rgb(67 54 39 / 0.035);
-      transition: background-color 260ms var(--ease), color 260ms var(--ease), transform 220ms var(--ease), box-shadow 260ms var(--ease);
-    }
-
-    .option:hover {
-      background: var(--soft);
-      box-shadow: inset 0 0 0 1px var(--accent), 0 0.75rem 1.8rem rgb(67 54 39 / 0.08);
-      transform: translateY(-2px);
-    }
-
-    .option:active { transform: scale(0.985); }
-
-    .option[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--paper);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0.8rem 2rem rgb(29 28 25 / 0.18);
-    }
-
-    .option-index {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.7rem;
-      height: 1.7rem;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-      font-size: 0.78rem;
-      font-variant-numeric: tabular-nums;
-      opacity: 0.72;
-    }
-
-    .option[aria-pressed="false"] .option-index {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgb(216 200 176 / 0.2);
-    }
-
-    .quiz-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .result-label {
-      display: inline-block;
-      margin-bottom: 1rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--graphite);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .result-copy {
-      max-width: 42rem;
-      margin: 1rem 0 0;
-      color: var(--graphite);
-      font-size: 1.05rem;
-    }
-
-    .result-personalization {
-      margin: 1rem 0 0;
-      padding-left: 1rem;
-      border-left: 2px solid var(--accent-soft);
-      color: var(--graphite);
-      font-weight: 620;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1.1rem;
-      margin-top: 1.5rem;
-    }
-
-    #result-content:not([hidden]) {
-      animation: completion-reveal 360ms var(--ease) both;
-    }
-
-    .completion-note {
-      position: relative;
-      display: grid;
-      grid-template-columns: 3rem minmax(0, 1fr);
-      gap: 1rem;
-      align-items: start;
-      margin: 0 0 0.15rem;
-      padding: 0 0 1.1rem;
-    }
-
-    .completion-check {
-      position: relative;
-      z-index: 2;
-      width: 3rem;
-      height: 3rem;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgb(144 122 93 / 0.48);
-      border-radius: 50%;
-      background: #ebe1d4;
-      color: #725b42;
-      box-shadow: 0 0 0 0.35rem rgb(235 225 212 / 0.46);
-      animation: completion-mark 380ms 70ms var(--ease) both;
-    }
-
-    .completion-check svg { width: 1.25rem; height: 1.25rem; }
-
-    .completion-copy {
-      display: grid;
-      gap: 0.22rem;
-      margin: 0;
-    }
-
-    .completion-copy strong {
-      color: var(--ink);
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .completion-copy span {
-      max-width: 34rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    .result-path {
-      position: relative;
-      display: grid;
-      grid-template-columns: 3rem minmax(0, 1fr);
-      gap: 1rem;
-      align-items: start;
-      min-height: 4.25rem;
-      margin: 0;
-    }
-
-    .result-path-line {
-      position: relative;
-      width: 3rem;
-      height: 4.25rem;
-      overflow: hidden;
-    }
-
-    .result-path-line svg {
-      position: absolute;
-      inset: -0.2rem auto auto 50%;
-      width: 2rem;
-      height: 4.7rem;
-      color: #9b7451;
-      transform: translateX(-50%);
-    }
-
-    .result-path-line path {
-      stroke-dasharray: 6 7;
-      stroke-dashoffset: 48;
-      animation: result-path-draw 560ms 250ms var(--ease) both;
-    }
-
-    .result-path-copy {
-      align-self: center;
-      padding-top: 0.15rem;
-    }
-
-    .result-path-copy span {
-      display: block;
-      color: #7d6248;
-      font-size: 0.72rem;
-      font-weight: 730;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .result-path-copy strong {
-      display: block;
-      margin-top: 0.18rem;
-      color: var(--ink);
-      font-size: 0.93rem;
-      font-weight: 650;
-    }
-
-    .pilot-offer {
-      margin-top: 1.5rem;
-      padding: 1.25rem;
-      border: 1px solid var(--line-strong);
-      border-radius: 1.25rem;
-      background: #f3ede3;
-    }
-
-    .pilot-offer-topline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .pilot-offer-topline span {
-      color: var(--accent);
-      font-size: 0.74rem;
-      font-weight: 760;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .pilot-offer h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(1.55rem, 3vw, 2rem);
-      font-weight: 560;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-    }
-
-    .pilot-offer p { margin: 0.7rem 0 0; color: var(--muted); }
-
-    .pilot-offer .price-compare {
-      color: var(--ink);
-      font-weight: 720;
-    }
-
-    .pilot-offer .button { margin-top: 1rem; }
-
-    .contact-form {
-      margin-top: 1.5rem;
-      padding: 1.4rem;
-      border-radius: 1.25rem;
-      background: var(--soft);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.64);
-    }
-
-    .contact-form h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-    }
-
-    .form-intro {
-      margin: 0.45rem 0 1.1rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .field { display: grid; gap: 0.45rem; }
-
-    .field label, .consent-label {
-      font-size: 0.92rem;
-      font-weight: 680;
-    }
-
-    .text-input {
-      width: 100%;
-      min-height: 3.25rem;
-      border: 0;
-      border-radius: var(--radius-control);
-      padding: 0.72rem 0.85rem;
-      background: var(--paper);
-      color: var(--ink);
-      box-shadow: inset 0 0 0 1px var(--control-line), inset 0 1px 0 rgb(255 255 255 / 0.8);
-      transition: box-shadow 220ms var(--ease), background-color 220ms var(--ease);
-    }
-
-    .text-input:focus { box-shadow: inset 0 0 0 1px var(--focus), 0 0 0 4px rgb(144 122 93 / 0.14); }
-
-    .text-input::placeholder { color: #74716c; }
-    .text-input[aria-invalid="true"] { border-color: var(--error); }
-
-    .field-help, .field-error {
-      margin: 0;
-      font-size: 0.84rem;
-    }
-
-    .field-help { color: var(--muted); }
-    .field-error { color: var(--error); font-weight: 620; }
-
-    .consent-row {
-      min-height: 2.75rem;
-      display: grid;
-      grid-template-columns: 1.35rem minmax(0, 1fr);
-      align-items: start;
-      gap: 0.75rem;
-      margin-top: 1rem;
-      cursor: pointer;
-    }
-
-    .consent-row input[type="checkbox"] {
-      width: 1.25rem;
-      height: 1.25rem;
-      margin: 0.15rem 0 0;
-      accent-color: var(--ink);
-    }
-
-    .consent-label { font-weight: 520; }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .form-status {
-      margin: 0.9rem 0 0;
-      color: var(--graphite);
-      font-size: 0.9rem;
-      font-weight: 650;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .section {
-      position: relative;
-      padding: clamp(5rem, 9vw, 8.75rem) 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .section h2 {
-      max-width: 22ch;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(2.35rem, 4.8vw, 4.35rem);
-      font-weight: 500;
-      line-height: 0.98;
-      letter-spacing: -0.045em;
-      text-wrap: balance;
-    }
-
-    .section-lead {
-      max-width: 42rem;
-      margin: 1.25rem 0 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-      text-wrap: pretty;
-    }
-
-    .map-list {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1px;
-      margin: 2.5rem 0 0;
-      padding: 1px;
-      border-radius: 1.5rem;
-      background: var(--line);
-      overflow: hidden;
-      list-style: none;
-    }
-
-    .map-list li {
-      min-height: 11rem;
-      padding: 1.25rem;
-      background: var(--paper);
-    }
-
-    .map-list span {
-      display: block;
-      margin-bottom: 2.5rem;
-      color: var(--accent);
-      font-family: var(--serif);
-      font-size: 1.5rem;
-    }
-
-    .map-list strong { display: block; line-height: 1.35; }
-
-    .proof-ledger {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 3rem;
-    }
-
-    .proof-item {
-      position: relative;
-      min-height: 14rem;
-      padding: 4.6rem 1.5rem 1.65rem;
-      border-radius: 1.55rem;
-      background: rgb(252 250 245 / 0.72);
-      box-shadow: inset 0 0 0 1px var(--line), var(--shadow-soft);
-    }
-
-    .proof-item:nth-child(1) { grid-column: span 5; }
-    .proof-item:nth-child(2) { grid-column: span 3; transform: translateY(1.5rem); }
-    .proof-item:nth-child(3) { grid-column: span 4; }
-
-    .proof-item::before {
-      position: absolute;
-      top: 1.35rem;
-      left: 1.5rem;
-      color: var(--accent);
-      font-family: var(--serif);
-      font-size: 2rem;
-      font-style: italic;
-      line-height: 1;
-    }
-
-    .proof-item:nth-child(1)::before { content: "01"; }
-    .proof-item:nth-child(2)::before { content: "02"; }
-    .proof-item:nth-child(3)::before { content: "03"; }
-
-    .proof-item strong {
-      display: block;
-      margin-bottom: 0.55rem;
-      font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.16;
-    }
-
-    .proof-item p { margin: 0; color: var(--muted); }
-
-    .photo-plan-header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      margin-top: 4.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--line);
-    }
-
-    .photo-plan-header h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1;
-    }
-
-    .photo-plan-header p {
-      max-width: 34rem;
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .photo-story {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1rem;
-      align-items: end;
-      margin-top: 1.5rem;
-    }
-
-    .photo-story .photo-slot:nth-child(1) { grid-column: span 4; }
-    .photo-story .photo-slot:nth-child(2) { grid-column: span 5; }
-    .photo-story .photo-slot:nth-child(3) { grid-column: span 3; }
-
-    .photo-slot--portrait .photo-frame { aspect-ratio: 4 / 5; }
-    .photo-slot--process .photo-frame { aspect-ratio: 5 / 4; }
-    .photo-slot--detail .photo-frame { aspect-ratio: 1; }
-
-    .photo-story .photo-placeholder { justify-content: flex-end; }
-    .photo-story .photo-placeholder svg { margin-block: auto; }
-
-    .photo-slot--process { transform: translateY(-1.5rem); }
-
-    .section-quiz-cta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      margin-top: 3rem;
-      padding: 0.65rem 0.65rem 0.65rem 1.35rem;
-      border: 1px solid rgb(255 255 255 / 0.62);
-      border-radius: 1.5rem;
-      background: rgb(232 223 209 / 0.68);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72);
-    }
-
-    .section-quiz-cta p {
-      max-width: 42rem;
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .boundary-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 4.5fr) minmax(0, 6.5fr);
-      gap: clamp(2.5rem, 7vw, 7rem);
-      align-items: start;
-    }
-
-    .boundary-list {
-      margin: 0;
-      padding: 0.45rem;
-      list-style: none;
-      border: 1px solid rgb(255 255 255 / 0.64);
-      border-radius: 1.65rem;
-      background: rgb(252 250 245 / 0.58);
-      box-shadow: var(--shadow-soft), inset 0 1px 0 rgb(255 255 255 / 0.76);
-    }
-
-    .boundary-list li {
-      padding: 1.2rem 1.15rem;
-      color: var(--graphite);
-    }
-
-    .boundary-list li + li { border-top: 1px solid var(--line); }
-
-    .boundary-list strong { color: var(--ink); }
-
-    .process-list {
-      display: grid;
-      gap: 0.85rem;
-      margin: 3rem 0 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: process;
-    }
-
-    .process-item {
-      display: grid;
-      grid-template-columns: 3.25rem minmax(10rem, 0.8fr) minmax(0, 1.55fr);
-      gap: 1.5rem;
-      align-items: start;
-      padding: 1.4rem 1.5rem;
-      border-radius: 1.35rem;
-      background: rgb(252 250 245 / 0.56);
-      box-shadow: inset 0 0 0 1px var(--line);
-      counter-increment: process;
-    }
-
-    .process-item::before {
-      content: "0" counter(process);
-      display: grid;
-      place-items: center;
-      width: 2.75rem;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 0.78rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .process-item h3 {
-      margin: 0;
-      padding-top: 0.45rem;
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-    }
-
-    .process-item p { margin: 0; padding-top: 0.35rem; color: var(--muted); }
-
-    .faq-list {
-      max-width: 58rem;
-      margin-top: 3rem;
-    }
-
-    details {
-      border-bottom: 1px solid var(--line);
-      transition: background-color 260ms var(--ease), padding 260ms var(--ease), border-radius 260ms var(--ease);
-    }
-
-    details[open] {
-      margin-inline: -1rem;
-      padding-inline: 1rem;
-      border-bottom-color: transparent;
-      border-radius: 1.15rem;
-      background: rgb(252 250 245 / 0.62);
-      box-shadow: inset 0 0 0 1px var(--line);
-    }
-
-    summary {
-      min-height: 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 0;
-      cursor: pointer;
-      font-weight: 700;
-      list-style: none;
-    }
-
-    summary::-webkit-details-marker { display: none; }
-
-    summary::after {
-      content: "+";
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      width: 2.25rem;
-      aspect-ratio: 1;
-      border: 1px solid var(--line-strong);
-      border-radius: 50%;
-      font-size: 1.25rem;
-      font-weight: 420;
-      line-height: 1;
-      transition: transform 260ms var(--ease), background-color 260ms var(--ease), color 260ms var(--ease);
-    }
-
-    details[open] summary::after {
-      content: "−";
-      background: var(--ink);
-      color: var(--paper);
-      transform: rotate(180deg);
-    }
-
-    details p {
-      max-width: 45rem;
-      margin: 0;
-      padding: 0 2rem 1.25rem 0;
-      color: var(--muted);
-    }
-
-    .closing {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: 2rem;
-      padding: clamp(1.6rem, 4vw, 3rem);
-      border-radius: 2rem;
-      background: var(--ink);
-      color: var(--paper);
-      box-shadow: var(--shadow);
-    }
-
-    .closing-copy p {
-      max-width: 42rem;
-      margin: 1rem 0 0;
-      color: #c8c0b4;
-    }
-
-    .closing .button {
-      border-color: var(--paper);
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .closing .button:hover { background: var(--accent-soft); }
-
-    .site-footer {
-      padding: 1.5rem 0 2rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-inner a {
-      color: var(--ink);
-      font-weight: 650;
-      text-underline-offset: 0.22em;
-    }
-
-    @keyframes hero-copy-in {
-      from { opacity: 0; transform: translateY(2rem); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes quiz-shell-in {
-      from { opacity: 0; transform: translateY(2.5rem) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes quiz-screen-in {
-      from { opacity: 0; transform: translateY(0.7rem); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes completion-reveal {
-      from { opacity: 0; transform: translateY(0.75rem); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes completion-mark {
-      from { opacity: 0; transform: scale(0.72) rotate(-9deg); }
-      to { opacity: 1; transform: scale(1) rotate(0); }
-    }
-
-    @keyframes result-path-draw {
-      from { opacity: 0; stroke-dashoffset: 48; }
-      to { opacity: 1; stroke-dashoffset: 0; }
-    }
-
-    .reveal-ready .section:not(.is-visible) {
-      opacity: 0;
-      transform: translateY(2.4rem);
-    }
-
-    .reveal-ready .section.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 760ms var(--ease), transform 760ms var(--ease);
-    }
-
-    @media (max-width: 62rem) {
-      .hero-grid { grid-template-columns: minmax(0, 1fr); }
-      .hero-copy { position: static; padding-top: 0; }
-      h1 { max-width: 12ch; }
-      .hero-media-stack { width: min(100%, 46rem); margin-inline: auto; }
-      .quiz-shell { max-width: 40rem; }
-      .proof-ledger { grid-template-columns: 1fr; }
-      .proof-item:nth-child(n) { grid-column: auto; min-height: 0; transform: none; }
-      .map-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .map-list li:last-child { grid-column: 1 / -1; min-height: 0; }
-    }
-
-    @media (max-width: 48rem) {
-      .shell { width: min(calc(100% - 1.5rem), var(--container)); }
-      .header-inner { min-height: 3.75rem; padding: 0.35rem 0.4rem 0.35rem 1rem; }
-      .site-header { top: 0.4rem; min-height: 4.1rem; }
+    :focus-visible { outline: .2rem solid var(--focus); outline-offset: .2rem; }
+    .shell { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+    .eyebrow { margin: 0 0 1rem; color: var(--accent-dark); font-size: .74rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.045em; line-height: .98; }
+    h1 { max-width: 16ch; margin-bottom: 0; font-size: inherit; text-wrap: balance; }
+    h2 { max-width: 16ch; margin-bottom: 1.25rem; font-size: clamp(2.45rem, 7vw, 4.9rem); }
+    h3 { line-height: 1.25; }
+    .lede { max-width: 42rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.35rem); }
+    .button { display: inline-flex; min-height: 3.5rem; align-items: center; justify-content: center; border: 1px solid var(--ink); border-radius: .65rem; padding: .9rem 1.3rem; background: var(--ink); color: var(--paper); font-weight: 600; text-align: center; text-decoration: none; transition: transform .18s ease, background-color .18s ease; }
+    .button:hover { transform: translateY(-2px); background: #34312d; }
+    .button--light { border-color: var(--line-strong); background: transparent; color: var(--ink); }
+    .microcopy { margin: .7rem 0 0; color: var(--muted); font-size: .85rem; }
+    .skip-link { position: fixed; inset: .5rem auto auto .5rem; z-index: 50; transform: translateY(-150%); padding: .7rem 1rem; background: var(--ink); color: white; }
+    .skip-link:focus { transform: none; }
+
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgb(242 237 229 / .92); backdrop-filter: blur(1rem); }
+    .header-inner { min-height: 4.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; }
+    .brand strong { font-family: var(--display); font-size: 1.15rem; font-weight: 600; }
+    .brand span { color: var(--muted); font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
+    .header-link { font-weight: 600; text-underline-offset: .3em; }
+
+    .hero { padding: clamp(3.5rem, 8vw, 7rem) 0 2.2rem; }
+    .hero-grid { display: grid; gap: 1.5rem; }
+    .hero-heading { align-self: end; }
+    .hero-title-lead, .hero-title-focus { display: block; }
+    .hero-title-lead { max-width: 11ch; font-size: clamp(3.15rem, 7.2vw, 6.35rem); line-height: .94; }
+    .hero-title-focus { max-width: 18ch; margin-top: .52em; font-size: clamp(2rem, 4vw, 3.45rem); line-height: 1.02; letter-spacing: -.035em; }
+    .hero-title-accent { position: relative; z-index: 0; display: inline-block; white-space: nowrap; }
+    .hero-title-accent::after { content: ""; position: absolute; z-index: -1; right: -.04em; bottom: -.13em; left: -.04em; height: .22em; opacity: .72; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 18' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 10 C29 5 51 13 80 9 S130 12 160 8 S208 13 238 7' fill='none' stroke='%23a85b51' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+    .hero-support { align-self: start; }
+    .hero-actions { margin-top: 1.5rem; }
+
+    .section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
+    .section--paper { background: var(--paper); }
+    .section--ink { background: var(--ink); color: var(--paper); }
+    .section--ink .eyebrow, .section--ink .lede, .section--ink p { color: #d1cbc2; }
+    .section-head { margin-bottom: 2.4rem; }
+    .problem-grid, .method-grid, .fact-grid { display: grid; gap: 1rem; }
+    .problem-card, .method-card, .fact-card { position: relative; min-height: 12rem; border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; background: var(--paper); }
+    .problem-card h3, .method-card h3, .fact-card h3 { margin: 2rem 0 .65rem; font-size: 1.15rem; }
+    .problem-card p, .method-card p, .fact-card p { margin: 0; color: var(--muted); }
+    .card-number, .method-card > span { color: var(--accent); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .consult-layout, .about-layout, .contact-layout { display: grid; gap: 2rem; align-items: start; }
+    .problem-contrast { max-width: 55rem; margin: 1.4rem 0 0; border-left: .2rem solid var(--accent-red); padding: .9rem 1rem; background: var(--paper-deep); font-weight: 600; }
+    .feature-media { position: relative; min-height: 22rem; margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--paper-deep); box-shadow: var(--shadow); }
+    .feature-media img { width: 100%; height: 100%; min-height: inherit; object-fit: cover; object-position: var(--media-position, 50% 50%); }
+    .feature-media--has-overlay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 18 16 / .76), transparent 58%); }
+    .media-overlay { position: absolute; z-index: 1; inset: auto 1.1rem 1.05rem; display: grid; gap: .2rem; color: white; text-shadow: 0 .1rem .8rem rgb(0 0 0 / .45); }
+    .media-overlay span { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .media-overlay strong { max-width: 18ch; font-family: var(--display); font-size: clamp(1.3rem, 4vw, 2rem); font-weight: 600; line-height: 1.05; }
+    .feature-media--process-feature { min-height: 25rem; }
+    .feature-media--profile-feature { min-height: 30rem; }
+    .step-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+    .step-list li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .75rem; border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+    .step-list strong { display: block; margin-bottom: .35rem; }
+    .step-list p { margin: 0; color: var(--muted); }
+    .step-number { color: var(--accent); font-size: .78rem; font-weight: 600; }
+    .consult-cta { margin-top: 1.5rem; }
+    .method-card { background: transparent; border-color: rgb(255 255 255 / .22); }
+    .method-card h3 { color: white; }
+    .method-card p { color: #c7c0b7; }
+
+    .faq-list details { border-top: 1px solid var(--line-strong); }
+    .faq-list details:last-child { border-bottom: 1px solid var(--line-strong); }
+    .faq-list summary { min-height: 4.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; font-weight: 600; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary span { font-size: 1.5rem; transition: transform .2s ease; }
+    .faq-list details[open] summary span { transform: rotate(45deg); }
+    .faq-list details p { max-width: 48rem; padding: 0 3rem 1.25rem 0; color: var(--muted); }
+    .faq-contact { margin-top: clamp(3.5rem, 8vw, 6rem); }
+
+    .contact-card { border-radius: var(--radius); padding: clamp(1.5rem, 5vw, 3rem); background: var(--paper); box-shadow: var(--shadow); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .contact-meta { display: grid; gap: 1rem; padding-top: 1rem; }
+    .contact-meta a { text-underline-offset: .25em; }
+    footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+    .lead-dialog { width: min(100% - 1rem, 31rem); max-height: calc(100vh - 1rem); overflow: auto; border: 0; border-radius: var(--radius); padding: 0; background: var(--paper); box-shadow: 0 2rem 8rem rgb(0 0 0 / .28); }
+    .lead-dialog::backdrop { background: rgb(26 23 19 / .58); backdrop-filter: blur(.3rem); }
+    .dialog-body { position: relative; padding: 1.4rem; }
+    .dialog-close { position: absolute; top: .75rem; right: .75rem; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+    .dialog-body h2 { padding-right: 2.5rem; font-size: 2.1rem; }
+    .lead-form { margin-top: 1.4rem; }
+    .lead-form label { display: block; margin-bottom: .5rem; font-weight: 600; }
+    .phone-row { display: grid; grid-template-columns: 7.1rem 1fr; overflow: hidden; border: 1px solid var(--line-strong); border-radius: .65rem; background: white; }
+    .phone-row select { min-height: 3.6rem; border: 0; border-right: 1px solid var(--line); padding: .7rem; background: var(--paper); color: var(--ink); }
+    .phone-row input { width: 100%; min-height: 3.6rem; border: 0; padding: .8rem 1rem; background: transparent; }
+    .phone-row:focus-within { outline: .2rem solid var(--focus); outline-offset: .15rem; }
+    .lead-form .button { width: 100%; margin-top: 1rem; }
+    .consent { display: grid !important; grid-template-columns: 1.25rem 1fr; gap: .7rem; margin: 1rem 0 0; color: var(--muted); font-size: .83rem; font-weight: 400 !important; }
+    .consent input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; }
+    .form-status { min-height: 1.5rem; margin: .75rem 0 0; color: var(--muted); font-size: .83rem; }
+    .fallback-box { margin-top: 1rem; border-left: .2rem solid var(--accent-red); padding: .8rem 1rem; background: var(--paper-deep); }
+    .fallback-box a { font-weight: 600; }
+
+    @media (min-width: 48rem) {
+      .hero-grid { grid-template: "heading media" auto "support media" 1fr / 1.05fr .95fr; gap: 1.5rem 3rem; }
+      .hero-heading { grid-area: heading; }
+      .hero-support { grid-area: support; }
+      .hero-grid > .feature-media { grid-area: media; min-height: 38rem; }
+      .consult-layout { grid-template: "heading media" auto "details media" 1fr / 1.05fr .95fr; gap: 1.5rem 3rem; }
+      .consult-heading { grid-area: heading; }
+      .consult-details { grid-area: details; }
+      .consult-layout > .feature-media { grid-area: media; }
+      .about-layout { grid-template: "heading media" auto "facts media" 1fr / 1.05fr .95fr; gap: 1.5rem 3rem; }
+      .about-heading { grid-area: heading; }
+      .about-facts { grid-area: facts; }
+      .about-layout > .feature-media { grid-area: media; }
+      .contact-layout { grid-template-columns: 1.05fr .95fr; }
+      .problem-grid, .fact-grid { grid-template-columns: repeat(2, 1fr); }
+      .method-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-head { max-width: 55rem; }
+      .contact-meta { padding-top: 4rem; }
+    }
+
+    @media (max-width: 35rem) {
+      .shell { width: min(100% - 1.25rem, var(--container)); }
+      .hero { padding-top: 2.7rem; }
+      .hero-grid { gap: 1.35rem; }
+      .hero-title-lead { max-width: 10.5ch; font-size: clamp(2.7rem, 13vw, 3.45rem); }
+      .hero-title-focus { max-width: 17ch; margin-top: .6rem; font-size: clamp(1.75rem, 7.4vw, 2.05rem); line-height: 1.04; }
+      .hero-grid > .feature-media { min-height: 18.5rem; }
+      .feature-media--process-feature { min-height: 20rem; }
+      .feature-media--profile-feature { min-height: 27rem; }
+      .media--bleed-mobile { width: 100vw; margin-inline: calc(50% - 50vw); border-radius: 0; box-shadow: none; }
+      .button { width: 100%; }
+      .problem-card, .method-card, .fact-card { min-height: 0; }
+      .contact-actions { flex-direction: column; }
+      .header-inner { min-height: 4.25rem; }
       .brand span { display: none; }
-      .header-inner .button { min-height: 2.75rem; padding-inline: 0.9rem; font-size: 0.9rem; }
-      .hero { min-height: 0; padding: 2rem 0 4.8rem; }
-      h1 { max-width: 10ch; font-size: clamp(3rem, 14.5vw, 4.5rem); }
-      .hero-lead { margin-top: 1rem; font-size: 1.03rem; }
-      .hero-note { margin-top: 0.65rem; }
-      .pilot-line { margin-bottom: 0.65rem; }
-      .market-anchor { margin-top: 0.9rem; padding: 0.9rem; }
-      .hero-grid { gap: 1.5rem; }
-      .hero-media-stack { display: flex; flex-direction: column; }
-      .quiz-shell { order: 1; }
-      .hero-photo { order: 2; margin-top: 1rem; }
-      .hero-photo .photo-frame { aspect-ratio: 5 / 4; border-radius: 1.35rem; }
-      .hero-photo .photo-placeholder { padding: 1.1rem 44% 1.1rem 1.1rem; }
-      .hero-photo .photo-placeholder svg { right: 5%; bottom: 5%; width: 37%; }
-      .hero-photo .photo-placeholder-copy strong { font-size: 1.25rem; }
-      .hero-photo .photo-placeholder-copy span { font-size: 0.75rem; }
-      .quiz-shell { width: 100%; margin: 0 auto; padding: 0.34rem; border-radius: 1.65rem; }
-      .quiz-panel { border-radius: 1.35rem; }
-      .quiz-screen { min-height: 0; padding: 1.35rem 1.15rem 1.5rem; }
-      .quiz-screen h2 { font-size: 1.72rem; }
-      .options { margin-top: 1.1rem; }
-      .option { min-height: 3.75rem; padding: 0.85rem 0.9rem; }
-      .boundary-layout, .closing { grid-template-columns: 1fr; }
-      .proof-ledger { gap: 0.8rem; margin-top: 2rem; }
-      .proof-item { padding: 4.2rem 1.25rem 1.4rem; border-radius: 1.3rem; }
-      .photo-plan-header { display: grid; align-items: start; gap: 0.75rem; margin-top: 3rem; }
-      .photo-story { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
-      .photo-story .photo-slot:nth-child(1) { grid-column: 1 / -1; }
-      .photo-story .photo-slot:nth-child(2),
-      .photo-story .photo-slot:nth-child(3) { grid-column: auto; }
-      .photo-slot--portrait .photo-frame { aspect-ratio: 4 / 3; }
-      .photo-slot--process .photo-frame,
-      .photo-slot--detail .photo-frame { aspect-ratio: 1; }
-      .photo-slot--process { transform: none; }
-      .photo-story .photo-placeholder { gap: 0.55rem; padding: 0.85rem; }
-      .photo-story .photo-placeholder svg { width: min(38%, 5.5rem); }
-      .photo-story .photo-placeholder-copy strong { font-size: 1rem; }
-      .photo-story .photo-placeholder-copy span { font-size: 0.75rem; }
-      .photo-slot figcaption { margin-top: 0.45rem; font-size: 0.75rem; }
-      .section-quiz-cta { align-items: stretch; flex-direction: column; gap: 0.9rem; padding: 1rem; border-radius: 1.3rem; }
-      .section-quiz-cta .button { width: 100%; }
-      .boundary-list { border-radius: 1.35rem; }
-      .process-item { grid-template-columns: 3rem minmax(0, 1fr); gap: 0.4rem 0.9rem; padding: 1.1rem; }
-      .process-item h3 { padding-top: 0.4rem; }
-      .process-item p { grid-column: 2; padding-top: 0.1rem; }
-      .section { padding-block: 4.8rem; }
-      .section h2 { font-size: clamp(2.45rem, 12vw, 3.4rem); }
-      .map-list { grid-template-columns: 1fr; margin-top: 1.5rem; }
-      .map-list li, .map-list li:last-child { grid-column: auto; min-height: 0; }
-      .map-list span { margin-bottom: 1rem; }
-      .closing { align-items: start; }
-      .closing .button { width: 100%; }
-      details[open] { margin-inline: -0.55rem; padding-inline: 0.55rem; }
-    }
-
-    @media (max-width: 25rem) {
-      .shell { width: min(calc(100% - 1rem), var(--container)); }
-      .header-inner .button { padding-inline: 0.75rem; font-size: 0.84rem; }
-      .quiz-topline { padding-inline: 1rem; }
-      .quiz-screen { padding: 1rem; }
-      .option { grid-template-columns: 1.55rem minmax(0, 1fr); gap: 0.65rem; padding-inline: 0.75rem; }
-      .option-index { width: 1.5rem; height: 1.5rem; }
-      .result-actions, .form-actions { align-items: stretch; flex-direction: column; }
-      .result-actions .button, .form-actions .button { width: 100%; }
-      .pilot-offer-topline { align-items: flex-start; flex-direction: column; }
-      .pilot-offer .button { width: 100%; }
-      .photo-story { grid-template-columns: 1fr; }
-      .photo-story .photo-slot:nth-child(n) { grid-column: auto; }
-      .photo-story .photo-frame { aspect-ratio: 4 / 3; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation: none !important;
-        transition-duration: 0.01ms !important;
-      }
-      .reveal-ready .section:not(.is-visible) { opacity: 1; transform: none; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
     }
 
     @media print {
-      body::before, .site-header, .quiz-shell, .hero-photo, .photo-plan-header, .photo-story, .section-quiz-cta, .closing, .site-footer { display: none !important; }
-      body, .hero, .section { background: #fff; color: #111; }
-      .hero { padding-bottom: 2rem; }
-      .hero-grid, .boundary-layout { display: block; }
-      .hero-copy { position: static; }
-      .section { break-inside: avoid; padding-block: 2rem; }
-      details > * { display: block !important; }
-    }
-
-    /* Editorial mobile-first redesign. Existing quiz mechanics stay unchanged. */
-    @font-face {
-      font-family: "e-Ukraine Head Local";
-      src: url("landing-references/assets/fonts/e-ukraine-head-regular.otf") format("opentype");
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "e-Ukraine Head Local";
-      src: url("landing-references/assets/fonts/e-ukraine-head-medium.otf") format("opentype");
-      font-style: normal;
-      font-weight: 500 700;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Public Sans Local";
-      src: url("landing-references/assets/fonts/public-sans-400.ttf") format("truetype");
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Public Sans Local";
-      src: url("landing-references/assets/fonts/public-sans-600.ttf") format("truetype");
-      font-style: normal;
-      font-weight: 600 700;
-      font-display: swap;
-    }
-
-    :root {
-      --canvas: #f4f0e8;
-      --paper: #fcfaf5;
-      --paper-deep: #e7e0d5;
-      --ink: #211e1a;
-      --graphite: #413c36;
-      --muted: #655f57;
-      --line: rgb(45 39 32 / 0.14);
-      --line-strong: rgb(45 39 32 / 0.28);
-      --control-line: rgb(45 39 32 / 0.26);
-      --soft: #ebe5db;
-      --accent: #816b56;
-      --accent-soft: #cbbba9;
-      --focus: #594634;
-      --radius-shell: 0.72rem;
-      --radius-control: 0.42rem;
-      --shadow: 0 1.5rem 4.5rem rgb(48 40 31 / 0.08);
-      --shadow-soft: 0 0.8rem 2.2rem rgb(48 40 31 / 0.05);
-      --serif: "e-Ukraine Head Local", "Segoe UI Variable Display", Arial, sans-serif;
-      --sans: "Public Sans Local", "Segoe UI Variable Text", Aptos, Arial, sans-serif;
-      --container: 72rem;
-    }
-
-    body { letter-spacing: -0.008em; }
-    body::before { opacity: 0.012; }
-    .shell { width: min(calc(100% - 2.5rem), var(--container)); }
-
-    .site-header {
-      top: 0;
-      min-height: 4rem;
-      border-bottom: 1px solid var(--line);
-      background: rgb(244 240 232 / 0.94);
-      backdrop-filter: blur(12px);
-    }
-
-    .header-inner {
-      min-height: 4rem;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .brand strong { font-family: var(--serif); font-size: 1.08rem; font-weight: 500; letter-spacing: -0.035em; }
-    .brand span { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.015em; }
-
-    .button {
-      min-height: 3.05rem;
-      border-radius: 0.35rem;
-      padding-inline: 1.1rem;
-      box-shadow: none;
-      font-weight: 600;
-    }
-
-    .button:hover { box-shadow: none; transform: translateY(-1px); }
-    .button:active { transform: translateY(1px); }
-
-    .hero {
-      min-height: 0;
-      padding: clamp(3.5rem, 7vw, 6.5rem) 0 clamp(4.5rem, 8vw, 7rem);
-    }
-
-    .hero-grid {
-      grid-template-columns: minmax(0, 0.88fr) minmax(28rem, 1.12fr);
-      align-items: start;
-      gap: clamp(2.5rem, 6vw, 6rem);
-    }
-
-    .hero-copy { padding: 1rem 0 0; animation-duration: 520ms; }
-
-    .context-line {
-      margin-bottom: 1.25rem;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: var(--accent);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-    }
-
-    h1 {
-      max-width: 10.2ch;
-      font-size: clamp(3rem, 5.35vw, 5.25rem);
-      font-weight: 400;
-      line-height: 0.94;
-      letter-spacing: -0.055em;
-    }
-
-    .hero-question { display: block; }
-
-    .hero-underline {
-      position: relative;
-      z-index: 0;
-      display: inline-block;
-      padding-bottom: 0.035em;
-      white-space: nowrap;
-    }
-
-    .hero-underline::after {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      right: 0;
-      bottom: -0.1em;
-      left: 0;
-      height: 0.18em;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C32 3 57 13 88 8 S145 4 177 9 S238 4 298 8' fill='none' stroke='%23b85f57' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-      opacity: 0.82;
-    }
-
-    .hero-lead { max-width: 27rem; margin-top: 1.35rem; color: var(--graphite); font-size: 1.03rem; line-height: 1.6; }
-
-    .hero-eye-ribbon {
-      position: relative;
-      width: 100%;
-      height: clamp(13rem, 21vw, 18rem);
-      margin: 1.8rem 0 0;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 0.7rem;
-      background: var(--paper-deep);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .hero-eye-ribbon::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, transparent 34%, rgb(22 19 16 / 0.84) 100%),
-        linear-gradient(90deg, rgb(22 19 16 / 0.16), transparent 58%);
-    }
-
-    .hero-eye-ribbon img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 27%;
-      filter: saturate(0.9) contrast(0.98);
-      transform: scale(1.015);
-    }
-
-    .hero-photo-mark {
-      position: absolute;
-      z-index: 1;
-      right: 1rem;
-      bottom: 0.8rem;
-      left: 1rem;
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 1rem;
-      color: #fff;
-      isolation: isolate;
-      text-shadow: 0 1px 14px rgb(0 0 0 / 0.35);
-    }
-
-    .hero-photo-mark::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -0.55rem -0.65rem;
-      border-radius: 0.25rem;
-      background: linear-gradient(90deg, rgb(18 16 14 / 0.62), rgb(18 16 14 / 0.18) 68%, transparent);
-    }
-
-    .hero-photo-mark strong {
-      max-width: 12ch;
-      font-family: var(--serif);
-      font-size: clamp(1.3rem, 2.6vw, 2rem);
-      font-weight: 500;
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-    }
-
-    .hero-photo-mark span {
-      flex: none;
-      padding-bottom: 0.1rem;
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
-
-    .hero-eye-ribbon figcaption {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-    }
-
-    .hero-quiz-cta {
-      max-width: 29rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 1.15rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .hero-quiz-cta div { display: grid; gap: 0.18rem; }
-    .hero-quiz-cta strong { font-size: 0.95rem; font-weight: 680; }
-    .hero-quiz-cta span { color: var(--muted); font-size: 0.82rem; line-height: 1.42; }
-    .hero-quiz-cta span b { color: var(--accent); font-weight: 600; }
-    .hero-quiz-cta .button { min-width: 8.9rem; }
-
-    .hero-note {
-      max-width: 29rem;
-      margin-top: 1.25rem;
-      padding: 1rem 0 0;
-      border-top: 1px solid var(--line-strong);
-      border-left: 0;
-      font-size: 0.9rem;
-    }
-
-    .hero-note strong { display: block; color: var(--ink); font-weight: 650; }
-
-    .quiz-shell {
-      width: 100%;
-      max-width: 38rem;
-      margin: 0 0 0 auto;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      animation-duration: 580ms;
-    }
-
-    .quiz-panel {
-      border: 1px solid rgb(62 55 46 / 0.42);
-      border-radius: 0.46rem;
-      background: rgb(252 250 245 / 0.88);
-      box-shadow:
-        0 0 0 3px rgb(144 122 93 / 0.075),
-        0 1.35rem 3.6rem rgb(69 56 39 / 0.14),
-        inset 0 1px 0 rgb(255 255 255 / 0.86);
-    }
-
-    .quiz-topline {
-      min-height: 2.85rem;
-      padding: 0.75rem 1.15rem;
-      background: transparent;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-    }
-
-    .quiz-screen { min-height: 0; padding: clamp(1.35rem, 3vw, 2.25rem); }
-    .quiz-screen h2 { max-width: 21ch; font-size: clamp(1.75rem, 3vw, 2.25rem); }
-    .question-help { max-width: 34rem; font-size: 0.9rem; }
-    .options { gap: 0.55rem; margin-top: 1.25rem; }
-
-    .option {
-      min-height: 3.65rem;
-      border-radius: var(--radius-control);
-      background: rgb(255 255 255 / 0.3);
-      box-shadow: inset 0 0 0 1px var(--control-line);
-      font-weight: 510;
-    }
-
-    .option:hover {
-      background: var(--soft);
-      box-shadow: inset 0 0 0 1px var(--accent);
-      transform: none;
-    }
-
-    .option:active { transform: translateY(1px); }
-    .option[aria-pressed="true"] { box-shadow: none; }
-
-    .result-label {
-      padding: 0;
-      border-radius: 0;
-      background: transparent;
-      color: var(--accent);
-    }
-
-    .pilot-offer {
-      position: relative;
-      margin-top: 1.5rem;
-      padding: 1.45rem;
-      overflow: hidden;
-      border: 1px solid rgb(98 81 61 / 0.3);
-      border-radius: 0.45rem;
-      background: #eee5d9;
-      color: var(--ink);
-      box-shadow: 0 0 0 3px rgb(144 122 93 / 0.06), 0 1rem 2.7rem rgb(69 56 39 / 0.11);
-    }
-
-    .pilot-offer::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 0.24rem;
-      background: #9b7451;
-    }
-
-    .pilot-offer-topline { align-items: baseline; margin-bottom: 1rem; }
-    .pilot-offer-topline span { color: #7d6248; letter-spacing: 0.11em; }
-    .pilot-offer-topline strong { color: var(--ink); font-size: 0.82rem; font-weight: 650; }
-    .pilot-offer h3 { max-width: 20ch; }
-    .pilot-offer h3 span { display: block; margin-top: 0.18em; color: #7d6043; }
-    .pilot-offer p { max-width: 36rem; color: var(--graphite); }
-    .pilot-offer .price-compare { color: var(--ink); font-weight: 620; }
-
-    .offer-value-list {
-      display: grid;
-      gap: 0.62rem;
-      margin: 1rem 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .offer-value-list li {
-      position: relative;
-      padding-left: 1.3rem;
-      color: var(--graphite);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    .offer-value-list li::before {
-      content: "";
-      position: absolute;
-      top: 0.58em;
-      left: 0;
-      width: 0.45rem;
-      height: 0.45rem;
-      border: 1px solid #9b7451;
-      background: rgb(252 250 245 / 0.72);
-      transform: rotate(45deg);
-    }
-
-    .contact-form {
-      padding: 1.25rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-control);
-      background: var(--soft);
-      box-shadow: none;
-    }
-
-    .no-pressure-note {
-      display: grid;
-      gap: 0.3rem;
-      margin: 1.25rem 0 0;
-      padding: 1rem 1.05rem;
-      border-left: 3px solid #b85f57;
-      border-radius: 0.3rem;
-      background: #e8ded1;
-      color: var(--graphite);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    .no-pressure-note strong { color: var(--ink); font-size: 0.92rem; }
-
-    #result-gate {
-      display: grid;
-      gap: 0;
-    }
-
-    #result-gate .result-copy { margin-top: 0.85rem; }
-
-    #result-gate .contact-form {
-      width: min(100%, 27rem);
-      margin: 1.35rem auto 0;
-    }
-
-    .phone-control {
-      position: relative;
-      display: grid;
-      grid-template-columns: 7.15rem minmax(0, 1fr);
-      align-items: stretch;
-      overflow: visible;
-      min-height: 3.65rem;
-      border: 1px solid rgb(98 81 61 / 0.34);
-      border-radius: 0.78rem;
-      background: rgb(252 250 245 / 0.92);
-      box-shadow: 0 0.35rem 1rem rgb(69 56 39 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.92);
-      transition: border-color 240ms var(--ease), box-shadow 240ms var(--ease), background-color 240ms var(--ease);
-    }
-
-    .phone-control:focus-within {
-      border-color: #9a8064;
-      background: var(--paper);
-      box-shadow: 0 0 0 3px rgb(154 128 100 / 0.14), 0 0.7rem 1.7rem rgb(69 56 39 / 0.08);
-    }
-
-    .country-picker {
-      position: relative;
-      z-index: 6;
-      display: flex;
-      min-width: 0;
-    }
-
-    .country-trigger {
-      width: 100%;
-      min-width: 0;
-      min-height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.55rem;
-      border: 0;
-      border-right: 1px solid rgb(98 81 61 / 0.22);
-      border-radius: 0.72rem 0 0 0.72rem;
-      padding: 0.78rem 0.9rem;
-      background: #eee7dd;
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 650;
-      cursor: pointer;
-      transition: background-color 220ms var(--ease), color 220ms var(--ease);
-    }
-
-    .country-trigger:hover,
-    .country-picker.is-open .country-trigger { background: #e3d7c7; }
-
-    .country-trigger:focus-visible {
-      outline: none;
-    }
-
-    .country-chevron {
-      width: 0.48rem;
-      height: 0.48rem;
-      flex: none;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: translateY(-0.12rem) rotate(45deg);
-      transition: transform 280ms var(--ease);
-    }
-
-    .country-picker.is-open .country-chevron { transform: translateY(0.12rem) rotate(225deg); }
-
-    .country-menu {
-      position: absolute;
-      z-index: 12;
-      top: calc(100% + 0.45rem);
-      left: 0;
-      width: 11.5rem;
-      padding: 0.35rem;
-      border: 1px solid var(--line-strong);
-      border-radius: 0.45rem;
-      background: var(--paper);
-      box-shadow: 0 1rem 2.6rem rgb(38 31 24 / 0.18);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-0.28rem) scale(0.985);
-      transform-origin: top left;
-      transition:
-        opacity 180ms var(--ease),
-        transform 220ms var(--ease),
-        visibility 0s linear 220ms;
-    }
-
-    .country-picker.is-open .country-menu {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-      transition-delay: 0s;
-    }
-
-    .country-option {
-      width: 100%;
-      min-height: 2.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      border: 0;
-      border-radius: 0.3rem;
-      padding: 0.65rem 0.7rem;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.86rem;
-      text-align: left;
-      cursor: pointer;
-      transition: background-color 180ms var(--ease);
-    }
-
-    .country-option:hover,
-    .country-option:focus-visible { background: var(--soft); outline: none; }
-    .country-option[aria-selected="true"] { background: #e8dfd2; }
-    .country-option strong { font-size: 0.82rem; }
-
-    .phone-control .text-input {
-      min-width: 0;
-      min-height: 100%;
-      border-radius: 0 0.72rem 0.72rem 0;
-      background: transparent;
-      box-shadow: none;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .phone-control .text-input:focus,
-    .phone-control .text-input:focus-visible {
-      outline: none;
-      box-shadow: none;
-    }
-
-    .photo-ribbon {
-      position: relative;
-      width: 100%;
-      height: clamp(9rem, 15vw, 12.5rem);
-      margin: 0;
-      overflow: hidden;
-      border-block: 1px solid var(--line);
-      background: var(--paper-deep);
-    }
-
-    .photo-ribbon::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: rgb(43 37 31 / 0.025);
-      mix-blend-mode: multiply;
-    }
-
-    .photo-ribbon img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(0.82) contrast(0.97);
-    }
-
-    .photo-ribbon--eyes img { object-position: 50% 34%; }
-    .photo-ribbon--consultation { height: clamp(15rem, 31vw, 26rem); }
-    .photo-ribbon--consultation::after {
-      z-index: 1;
-      background:
-        linear-gradient(180deg, rgb(20 18 16 / 0.04) 0%, rgb(20 18 16 / 0.14) 30%, rgb(20 18 16 / 0.88) 100%),
-        linear-gradient(90deg, rgb(20 18 16 / 0.3), transparent 72%);
-      mix-blend-mode: normal;
-    }
-    .photo-ribbon--consultation img { object-position: 50% 48%; filter: saturate(0.86) contrast(0.98); transform: scale(1.01); }
-
-    .photo-ribbon-copy {
-      position: absolute;
-      z-index: 2;
-      right: max(1.25rem, calc((100vw - var(--container)) / 2));
-      bottom: clamp(1.25rem, 4vw, 3rem);
-      left: max(1.25rem, calc((100vw - var(--container)) / 2));
-      width: min(28rem, calc(100% - 2.5rem));
-      display: grid;
-      gap: 0.4rem;
-      padding: 0.85rem 1rem 0.9rem;
-      border-left: 2px solid rgb(255 255 255 / 0.72);
-      border-radius: 0.25rem;
-      background: linear-gradient(90deg, rgb(18 16 14 / 0.58), rgb(18 16 14 / 0.18) 74%, transparent);
-      color: #fff;
-      text-shadow: 0 1px 18px rgb(0 0 0 / 0.42);
-    }
-
-    .photo-ribbon-copy span {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .photo-ribbon-copy strong {
-      max-width: 16ch;
-      font-family: var(--serif);
-      font-size: clamp(1.55rem, 3.25vw, 2.8rem);
-      font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: -0.045em;
-      text-wrap: balance;
-    }
-
-    .photo-ribbon figcaption {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-    }
-
-    .section { padding: clamp(5.2rem, 9vw, 8.5rem) 0; }
-    .section + .section { border-top: 1px solid var(--line); }
-    .section h2 { max-width: 18ch; font-size: clamp(2.25rem, 4.25vw, 3.7rem); font-weight: 400; letter-spacing: -0.048em; line-height: 0.98; text-wrap: balance; }
-    .section-lead { max-width: 37rem; color: var(--muted); line-height: 1.65; text-wrap: pretty; }
-
-    .map-list {
-      grid-template-columns: 1fr;
-      gap: 0;
-      margin-top: 3rem;
-      padding: 0;
-      border: 1px solid var(--line-strong);
-      border-radius: 0.45rem;
-      background: var(--paper);
-      overflow: hidden;
-    }
-
-    .map-list li,
-    .map-list li:last-child {
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 3.5rem minmax(0, 1fr);
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.25rem 1.1rem;
-      border-bottom: 1px solid var(--line);
-      background: rgb(252 250 245 / 0.74);
-    }
-
-    .map-list li:last-child { border-bottom: 0; }
-
-    .map-list span { margin: 0; color: var(--accent); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; }
-    .map-list strong { max-width: 32rem; font-size: 1.02rem; font-weight: 600; line-height: 1.48; }
-
-    .proof-ledger {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      margin-top: 3.5rem;
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .proof-item,
-    .proof-item:nth-child(n) {
-      min-height: 0;
-      grid-column: auto;
-      padding: 4.25rem 2rem 1.8rem 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      transform: none;
-    }
-
-    .proof-item + .proof-item { padding-left: 2rem; border-left: 1px solid var(--line); }
-    .proof-item::before { top: 1.15rem; left: 0; font-size: 1.2rem; font-style: normal; }
-    .proof-item + .proof-item::before { left: 2rem; }
-    .proof-item strong { display: block; max-width: 13ch; font-family: var(--serif); font-size: 1.4rem; font-weight: 500; line-height: 1.12; }
-    .proof-item p { max-width: 28rem; font-size: 0.91rem; line-height: 1.65; }
-
-    .section-quiz-cta {
-      margin-top: 2.75rem;
-      padding: 1.15rem 0;
-      border: 0;
-      border-top: 1px solid var(--line-strong);
-      border-bottom: 1px solid var(--line);
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    /* One mid-page invitation is enough. Repeated buttons are a generic landing-page tell. */
-    .section[aria-labelledby="trust-title"] .section-quiz-cta,
-    .section[aria-labelledby="boundaries-title"] .section-quiz-cta,
-    .section[aria-labelledby="process-title"] .section-quiz-cta { display: none; }
-
-    .section[aria-labelledby="trust-title"] {
-      padding-top: 0;
-      padding-bottom: clamp(4.75rem, 7vw, 6.5rem);
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .trust-portrait {
-      position: relative;
-      min-height: clamp(25rem, 48vw, 40rem);
-      display: flex;
-      align-items: center;
-      margin-bottom: 0;
-      overflow: hidden;
-      border-bottom: 1px solid rgb(252 250 245 / 0.16);
-      background: #d8d2ca;
-    }
-
-    .trust-portrait img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 64% 40%;
-      filter: saturate(0.86) contrast(0.99);
-    }
-
-    .trust-portrait::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgb(20 18 16 / 0.94) 0%, rgb(20 18 16 / 0.82) 34%, rgb(20 18 16 / 0.22) 68%, transparent 100%),
-        linear-gradient(180deg, transparent 64%, rgb(20 18 16 / 0.25) 100%);
-    }
-
-    .trust-portrait-copy {
-      position: relative;
-      z-index: 1;
-      width: min(calc(100% - 2.5rem), var(--container));
-      margin-inline: auto;
-    }
-
-    .trust-portrait-copy h2 { max-width: 11ch; color: var(--paper); }
-    .trust-portrait-copy .section-lead { max-width: 28rem; color: rgb(252 250 245 / 0.72); }
-
-    .section[aria-labelledby="trust-title"] > .shell { padding-top: 0; }
-    .section[aria-labelledby="trust-title"] .proof-ledger { margin-top: 0; border-top: 0; }
-    .section[aria-labelledby="trust-title"] .proof-item { color: var(--paper); }
-    .section[aria-labelledby="trust-title"] .proof-item + .proof-item { border-left-color: rgb(252 250 245 / 0.16); }
-    .section[aria-labelledby="trust-title"] .proof-item::before { color: #cbb79e; }
-    .section[aria-labelledby="trust-title"] .proof-item strong { color: var(--paper); }
-    .section[aria-labelledby="trust-title"] .proof-item p { color: rgb(252 250 245 / 0.65); }
-    .section[aria-labelledby="boundaries-title"] { background: rgb(231 224 213 / 0.32); }
-    .section[aria-labelledby="process-title"] { border-top: 0; }
-
-    .boundary-list {
-      padding: 0;
-      border: 0;
-      border-top: 1px solid var(--line-strong);
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .boundary-list li { padding: 1.25rem 0; line-height: 1.65; }
-
-    .process-list { gap: 0; border-top: 1px solid var(--line-strong); }
-    .process-item {
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--line);
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-    .process-item::before { border-radius: 0; background: transparent; color: var(--accent); font-size: 0.72rem; letter-spacing: 0.12em; }
-    .process-item h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.012em; }
-    .process-item p { max-width: 42rem; line-height: 1.65; }
-
-    .faq-list { margin-top: 2.75rem; border-top: 1px solid var(--line-strong); }
-    .faq-list details { border-bottom: 1px solid var(--line); border-radius: 0; }
-    .faq-list summary { min-height: 4.6rem; padding: 1.15rem 3rem 1.15rem 0; font-size: 1rem; font-weight: 600; line-height: 1.45; }
-    .faq-list details p { max-width: 44rem; padding: 0 3rem 1.35rem 0; color: var(--muted); line-height: 1.65; }
-    details[open] {
-      margin-inline: 0;
-      padding-inline: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-    summary::after { right: 0; border: 0; border-radius: 0; background: transparent; color: var(--accent); }
-
-    .equipment-divider {
-      position: relative;
-      width: 100%;
-      height: clamp(9rem, 17vw, 13rem);
-      margin: 0;
-      overflow: hidden;
-      border-block: 1px solid var(--line);
-      background: var(--paper-deep);
-    }
-
-    .equipment-divider img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: 50% 57%;
-      filter: saturate(0.88) contrast(0.98);
-    }
-
-    .equipment-divider::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(90deg, rgb(20 18 16 / 0.12), transparent 45%, rgb(20 18 16 / 0.2));
-    }
-
-    .location-section { background: #e8e0d5; }
-
-    .location-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.82fr) minmax(28rem, 1.18fr);
-      gap: clamp(2.5rem, 7vw, 7rem);
-      align-items: center;
-    }
-
-    .location-grid h2 {
-      max-width: 10ch;
-      font-size: clamp(3rem, 6vw, 5.2rem);
-      line-height: 0.94;
-    }
-
-    .location-kicker {
-      margin: 0 0 1rem;
-      color: var(--accent);
-      font-size: 0.7rem;
-      font-weight: 650;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .location-address {
-      margin: 1.3rem 0 0;
-      color: var(--graphite);
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .location-address strong { display: block; color: var(--ink); font-size: 1.08rem; }
-
-    .location-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 1.55rem;
-    }
-
-    .location-actions a {
-      min-height: 2.9rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.48rem;
-      padding: 0.65rem 0.9rem;
-      border: 1px solid var(--line-strong);
-      border-radius: 0.35rem;
-      background: rgb(252 250 245 / 0.55);
-      color: var(--ink);
-      font-size: 0.86rem;
-      font-weight: 650;
-      text-decoration: none;
-    }
-
-    .location-actions a:hover { background: var(--paper); }
-
-    .location-actions svg {
-      width: 1rem;
-      height: 1rem;
-      flex: none;
-      stroke: currentColor;
-    }
-
-    .location-actions .action-arrow {
-      margin-left: 0.08rem;
-      font-size: 0.8em;
-      opacity: 0.62;
-    }
-
-    .map-visual {
-      position: relative;
-      min-height: 25rem;
-      overflow: hidden;
-      border: 1px solid var(--line-strong);
-      border-radius: 0.45rem;
-      background: #d8d0c4;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .map-art {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .map-place {
-      position: absolute;
-      z-index: 2;
-      top: 43%;
-      left: 56%;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      min-width: 12.5rem;
-      padding: 0.58rem 0.72rem 0.58rem 0.58rem;
-      border: 1px solid rgb(29 28 25 / 0.14);
-      border-radius: 0.35rem;
-      background: rgb(252 250 245 / 0.94);
-      color: var(--ink);
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0.9rem 2rem rgb(29 28 25 / 0.18);
-      backdrop-filter: blur(8px);
-    }
-
-    .map-place::after {
-      content: "";
-      position: absolute;
-      bottom: -0.42rem;
-      left: 1.33rem;
-      width: 0.78rem;
-      height: 0.78rem;
-      border-right: 1px solid rgb(29 28 25 / 0.14);
-      border-bottom: 1px solid rgb(29 28 25 / 0.14);
-      background: rgb(252 250 245 / 0.94);
-      transform: rotate(45deg);
-    }
-
-    .map-pin {
-      position: relative;
-      z-index: 1;
-      width: 2.4rem;
-      height: 2.4rem;
-      display: grid;
-      flex: none;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 0.68rem;
-      font-weight: 750;
-      letter-spacing: 0.04em;
-    }
-
-    .map-place-copy { display: grid; gap: 0.08rem; line-height: 1.15; }
-    .map-place-copy strong { font-size: 0.78rem; }
-    .map-place-copy span { color: var(--muted); font-size: 0.66rem; }
-
-    .map-caption {
-      position: absolute;
-      z-index: 2;
-      right: 1rem;
-      bottom: 1rem;
-      left: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.72rem;
-      border: 1px solid rgb(29 28 25 / 0.12);
-      border-radius: 0.35rem;
-      background: rgb(252 250 245 / 0.94);
-      color: var(--ink);
-      box-shadow: 0 0.7rem 1.7rem rgb(29 28 25 / 0.13);
-      backdrop-filter: blur(10px);
-    }
-
-    .map-caption-copy { display: grid; gap: 0.08rem; }
-    .map-caption-copy strong { font-size: 0.76rem; }
-    .map-caption-copy span { color: var(--muted); font-size: 0.65rem; line-height: 1.35; }
-
-    .map-load {
-      flex: none;
-      min-height: 2.65rem;
-      border: 1px solid var(--ink);
-      border-radius: 0.3rem;
-      padding: 0.55rem 0.75rem;
-      background: var(--ink);
-      color: var(--paper);
-      font: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .map-load:hover { background: #34312d; }
-
-    .map-visual iframe { width: 100%; min-height: 25rem; display: block; border: 0; }
-
-    .closing {
-      padding: 2.4rem 0 0;
-      border-top: 2px solid var(--ink);
-      border-radius: 0;
-      background: transparent;
-      color: var(--ink);
-      box-shadow: none;
-    }
-
-    .closing-copy p { color: var(--muted); }
-    .closing .button { min-height: 3.65rem; border-color: var(--ink); background: var(--ink); color: var(--paper); }
-    .pilot-line { color: var(--accent); }
-    .pilot-line::before { width: 0.35rem; height: 0.35rem; box-shadow: none; }
-
-    .reveal-ready .section:not(.is-visible),
-    .reveal-ready .section.is-visible {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-
-    @media (max-width: 62rem) {
-      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
-      .hero-copy, .quiz-shell { width: min(100%, 42rem); margin-inline: auto; }
-      .proof-ledger { grid-template-columns: 1fr; }
-      .proof-item,
-      .proof-item:nth-child(n) { padding: 3.7rem 0 1.5rem; border-left: 0; border-bottom: 1px solid var(--line); }
-      .proof-item + .proof-item::before { left: 0; }
-      .location-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 48rem) {
-      .shell { width: min(calc(100% - 1.5rem), var(--container)); }
-      .site-header { min-height: 3.6rem; }
-      .header-inner { min-height: 3.6rem; }
-      .header-inner .button { border: 0; padding-inline: 0; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 0.24em; }
-      .hero { padding: 2.4rem 0 3.5rem; }
-      .hero-grid { gap: 1.8rem; }
-      .hero-copy { padding: 0; }
-      h1 { max-width: 10.2ch; font-size: clamp(2.7rem, 11.8vw, 3.65rem); }
-      .hero-lead { margin-top: 1rem; font-size: 1rem; line-height: 1.5; }
-      .hero-note { margin-top: 0.9rem; padding-top: 0.8rem; }
-      .hero-eye-ribbon {
-        width: 100vw;
-        height: 14rem;
-        margin: 1.25rem calc(50% - 50vw) 0;
-        border-inline: 0;
-        border-radius: 0;
-      }
-      .hero-eye-ribbon img { object-position: 50% 25%; }
-      .hero-photo-mark { right: 0.75rem; bottom: 0.7rem; left: 0.75rem; }
-      .hero-photo-mark strong { font-size: 1.35rem; }
-      .hero-photo-mark span { font-size: 0.58rem; }
-      .hero-quiz-cta {
-        max-width: none;
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-        margin-top: 0.85rem;
-        padding-top: 0.85rem;
-      }
-      .hero-quiz-cta .button { width: 100%; min-height: 3.35rem; font-size: 1rem; }
-      .quiz-shell { padding: 0; border-radius: 0; }
-      .quiz-panel { border-radius: 0.46rem; }
-      .quiz-screen { padding: 1.25rem 1rem 1.4rem; }
-      .quiz-screen h2 { font-size: 1.65rem; }
-      .question-help { font-size: 0.86rem; }
-      .option { min-height: 3.55rem; padding: 0.8rem; }
-      .photo-ribbon { height: 10.5rem; }
-      .photo-ribbon--eyes img { object-position: 50% 31%; }
-      .photo-ribbon--consultation { height: clamp(17rem, 72vw, 20rem); }
-      .photo-ribbon--consultation img { object-position: 48% 49%; }
-      .photo-ribbon-copy { right: 0.75rem; bottom: 1.1rem; left: 0.75rem; }
-      .photo-ribbon-copy strong { max-width: 15ch; font-size: 1.62rem; }
-      .section { padding-block: 4.75rem 5.25rem; }
-      .section h2 { max-width: 13ch; font-size: clamp(2.55rem, 11.6vw, 3.35rem); line-height: 0.96; }
-      .section-lead { font-size: 0.97rem; }
-      .section-quiz-cta { align-items: stretch; padding: 1rem 0; }
-      .section[aria-labelledby="map-title"] .section-quiz-cta { margin-top: 2rem; padding-top: 1.25rem; }
-      .section[aria-labelledby="map-title"] .section-quiz-cta p { max-width: 29rem; font-size: 0.88rem; }
-      .boundary-list { border-radius: 0; }
-      .process-item { padding: 1.1rem 0; }
-      .closing { padding: 1.5rem 0 0; }
-      .faq-list summary { min-height: 4.35rem; padding-right: 2.5rem; }
-      .faq-list details p { padding-right: 0.5rem; }
-      .trust-portrait { min-height: 34rem; align-items: end; }
-      .trust-portrait img { object-position: 60% 42%; }
-      .trust-portrait::after {
-        background:
-          linear-gradient(0deg, rgb(20 18 16 / 0.94) 0%, rgb(20 18 16 / 0.76) 40%, rgb(20 18 16 / 0.14) 74%, transparent 100%),
-          linear-gradient(90deg, rgb(20 18 16 / 0.2), transparent 70%);
-      }
-      .trust-portrait-copy { width: min(calc(100% - 1.5rem), var(--container)); padding-bottom: 2rem; }
-      .trust-portrait-copy h2 { max-width: 10ch; font-size: clamp(2.35rem, 11vw, 3.15rem); }
-      .section[aria-labelledby="trust-title"] .proof-item,
-      .section[aria-labelledby="trust-title"] .proof-item:nth-child(n) { border-bottom-color: rgb(252 250 245 / 0.16); }
-      .equipment-divider { height: 9rem; }
-      .location-grid { gap: 2rem; }
-      .location-grid h2 { max-width: 9ch; font-size: clamp(2.75rem, 13vw, 4rem); }
-      .map-visual { min-height: 21rem; }
-      .map-visual iframe { min-height: 21rem; }
-      .map-place { top: 39%; left: 51%; }
-      .map-caption { right: 0.75rem; bottom: 0.75rem; left: 0.75rem; gap: 0.65rem; }
-      .map-load { min-height: 2.55rem; }
-    }
-
-    @media (max-width: 25rem) {
-      .shell { width: min(calc(100% - 1rem), var(--container)); }
-      .brand strong { font-size: 1rem; }
-      .header-inner .button { font-size: 0.8rem; }
-      .pilot-offer-topline { gap: 0.35rem; }
-      .photo-ribbon { height: 7rem; }
-      .photo-ribbon--consultation { height: 18rem; }
-    }
-
-    @media print {
-      .photo-ribbon, .hero-eye-ribbon, .hero-quiz-cta { display: none !important; }
+      .site-header, .button, .lead-dialog { display: none !important; }
+      body { background: white; }
+      .section { padding: 2rem 0; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">До основного вмісту</a>
-
+  <a class="skip-link" href="#main">До змісту</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <div class="brand" aria-label="Аня-Марія, косметолог у Кракові">
-        <strong>Аня-Марія</strong>
-        <span>косметолог · Краків · українською</span>
-      </div>
-      <button class="button" type="button" id="header-quiz-action">До квіза</button>
+      <a class="brand" href="#top"><strong>Анна-Марія</strong><span>косметолог · Краків</span></a>
+      <a class="header-link" href="#consultation" data-open-lead data-cta-position="header">Записатися</a>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero" aria-labelledby="page-title">
+  <main id="main">
+    <section class="hero" id="top">
       <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="context-line">Відновлений погляд · Краків</p>
-          <h1 id="page-title">Відпочили.<span class="hero-question">А погляд цього <span class="hero-underline">не показує?</span></span></h1>
-          <figure class="hero-eye-ribbon">
-            <img src="landing-references/assets/anna-maria-laugh.jpg" width="1170" height="1400" alt="Аня-Марія щиро усміхається у своєму робочому кабінеті в Кракові">
-            <div class="hero-photo-mark" aria-hidden="true">
-              <strong>Знайомтесь — Аня-Марія</strong>
-              <span>косметолог · Краків</span>
-            </div>
-            <figcaption>Реальна фотографія Ані-Марії у робочому кабінеті.</figcaption>
-          </figure>
-          <p class="hero-lead">Три короткі відповіді — і ви одразу побачите, який наступний крок варто обговорити.</p>
-          <div class="hero-quiz-cta">
-            <div>
-              <strong>3 відповіді — і зрозумілий наступний крок</strong>
-              <span>Побачите, що варто перевірити саме у вашому випадку. <b>Бонус для обмеженої кількості учасниць:</b> безоплатна консультація з Анею-Марією та персональна Карта.</span>
-            </div>
-            <button class="button js-quiz-action" type="button">Пройти квіз</button>
-          </div>
+        <div class="hero-heading">
+          <p class="eyebrow">Відновлений погляд · Краків</p>
+          <h1><span class="hero-title-lead">Турбує зона навколо очей.</span><span class="hero-title-focus">Анна-Марія допоможе зрозуміти, <span class="hero-title-accent">що з цим робити.</span></span></h1>
         </div>
-
-        <div class="quiz-shell">
-          <div class="quiz-panel" id="quiz" aria-labelledby="q1-title">
-          <div class="quiz-topline">
-            <strong>Короткий орієнтир</strong>
-            <span id="quiz-step-label">1 з 3</span>
-          </div>
-
-          <section class="quiz-screen" id="screen-q1" data-screen="q1">
-            <h2 id="q1-title" tabindex="-1">Що найбільше схоже на ваш запит до зони очей?</h2>
-            <p class="question-help">Оберіть варіант, який найточніше описує вашу ситуацію.</p>
-            <div class="options" role="group" aria-labelledby="q1-title">
-              <button class="option" type="button" data-question="q1" data-value="tired" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">1</span>
-                <span>Втомлений вигляд, хоча я відпочиваю.</span>
-              </button>
-              <button class="option" type="button" data-question="q1" data-value="texture" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">2</span>
-                <span>Сухість, тонка текстура або дрібні лінії.</span>
-              </button>
-              <button class="option" type="button" data-question="q1" data-value="circles" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">3</span>
-                <span>Найбільше турбують темні кола.</span>
-              </button>
-              <button class="option" type="button" data-question="q1" data-value="other_or_mixed" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">4</span>
-                <span>Мішки, набряк, виражена западина або змішаний запит.</span>
-              </button>
-            </div>
-          </section>
-
-          <section class="quiz-screen" id="screen-q2" data-screen="q2" hidden>
-            <h2 id="q2-title" tabindex="-1">Що відбувається після нормального сну або відпочинку?</h2>
-            <p class="question-help">Оберіть варіант, який найближчий до вашої ситуації.</p>
-            <div class="options" role="group" aria-labelledby="q2-title">
-              <button class="option" type="button" data-question="q2" data-value="unchanged" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">1</span>
-                <span>Вигляд майже не змінюється.</span>
-              </button>
-              <button class="option" type="button" data-question="q2" data-value="partly_better" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">2</span>
-                <span>Трохи покращується, але запит лишається.</span>
-              </button>
-              <button class="option" type="button" data-question="q2" data-value="variable_or_unsure" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">3</span>
-                <span>Помітно змінюється або важко оцінити.</span>
-              </button>
-            </div>
-            <div class="quiz-nav">
-              <button class="button text-action" type="button" data-back="q1">Назад</button>
-            </div>
-          </section>
-
-          <section class="quiz-screen" id="screen-q3" data-screen="q3" hidden>
-            <h2 id="q3-title" tabindex="-1">Що вам найбільше потрібно, щоб спокійно вирішити, чи йти далі?</h2>
-            <p class="question-help">Оберіть варіант, який найкраще описує, що вам потрібно для спокійного рішення.</p>
-            <div class="options" role="group" aria-labelledby="q3-title">
-              <button class="option" type="button" data-question="q3" data-value="fit_clarity" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">1</span>
-                <span>Зрозуміти, чи біорегенерація взагалі відповідає моєму запиту.</span>
-              </button>
-              <button class="option" type="button" data-question="q3" data-value="step_plan" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">2</span>
-                <span>Побачити зрозумілий план наступних кроків — без зайвого.</span>
-              </button>
-              <button class="option" type="button" data-question="q3" data-value="no_pressure" aria-pressed="false">
-                <span class="option-index" aria-hidden="true">3</span>
-                <span>Почути чесну думку без тиску та зобов’язання купувати курс.</span>
-              </button>
-            </div>
-            <div class="quiz-nav">
-              <button class="button text-action" type="button" id="q3-back">Назад</button>
-            </div>
-          </section>
-
-          <section class="quiz-screen" id="screen-result" data-screen="result" hidden>
-            <div id="result-gate">
-              <span class="result-label">Квіз завершено</span>
-              <h2 id="contact-title" tabindex="-1">Куди Ані-Марії зателефонувати?</h2>
-              <p class="result-copy">Залиште номер, щоб побачити персональну рекомендацію та, за бажанням, обговорити свою «Карту відновлення погляду».</p>
-              <p class="no-pressure-note">
-                <strong>Без тиску й зайвих процедур.</strong>
-                <span>Контакт не зобов’язує вас купувати процедуру чи курс. Якщо біорегенерація не відповідає запиту, Аня-Марія скаже про це прямо.</span>
-              </p>
-
-              <form class="contact-form" id="contact-form" novalidate>
-                <div class="field">
-                  <label for="phone-number">Номер телефону</label>
-                  <div class="phone-control">
-                    <div class="country-picker" id="country-picker">
-                      <input id="phone-country" name="phone_country" type="hidden" value="PL">
-                      <button class="country-trigger" id="country-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="country-menu">
-                        <span id="country-current">PL +48</span>
-                        <span class="country-chevron" aria-hidden="true"></span>
-                      </button>
-                      <div class="country-menu" id="country-menu" role="listbox" aria-label="Країна та телефонний код">
-                        <button class="country-option" type="button" role="option" data-country="PL" aria-selected="true"><span>Польща</span><strong>+48</strong></button>
-                        <button class="country-option" type="button" role="option" data-country="UA" aria-selected="false"><span>Україна</span><strong>+380</strong></button>
-                      </div>
-                    </div>
-                    <input class="text-input" id="phone-number" name="phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="512 345 678" aria-describedby="phone-error" required>
-                  </div>
-                  <p class="field-error" id="phone-error" role="alert" hidden></p>
-                </div>
-
-                <label class="consent-row" for="contact-consent">
-                  <input id="contact-consent" name="contact_consent" type="checkbox" required aria-describedby="consent-error">
-                  <span class="consent-label">Погоджуюся, щоб Аня-Марія зв’язалася зі мною за цим номером щодо консультації.</span>
-                </label>
-                <p class="field-error" id="consent-error" role="alert" hidden></p>
-
-                <div class="form-actions">
-                  <button class="button" type="submit">Відкрити мій результат</button>
-                  <button class="button text-action" type="button" id="close-contact-form">Змінити відповіді</button>
-                </div>
-                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-              </form>
-            </div>
-
-            <div id="result-content" hidden>
-              <div class="completion-note">
-                <span class="completion-check" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12.5 9.2 17 19 7"></path>
-                  </svg>
-                </span>
-                <p class="completion-copy">
-                  <strong>Дякую, квіз завершено</strong>
-                  <span>Результат уже готовий.</span>
-                </p>
-              </div>
-              <div class="result-path" aria-hidden="true">
-                <span class="result-path-line">
-                  <svg viewBox="0 0 32 76" fill="none">
-                    <path d="M16 1C16 20 7 26 10 42C12 54 24 56 18 75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-                  </svg>
-                </span>
-                <span class="result-path-copy">
-                  <span>Ваш результат</span>
-                  <strong>Що показав квіз</strong>
-                </span>
-              </div>
-              <h2 id="result-title" tabindex="-1">Ваш результат</h2>
-              <p class="result-copy" id="result-copy"></p>
-              <p class="result-personalization" id="result-personalization"></p>
-              <aside class="pilot-offer" aria-labelledby="pilot-offer-title">
-                <div class="pilot-offer-topline">
-                  <span>Деталі вашої пропозиції</span>
-                  <strong>Особиста консультація та Карта - без оплати</strong>
-                </div>
-                <h3 id="pilot-offer-title">Консультація з Анею-Марією <span>+ ваша «Карта відновлення погляду»</span></h3>
-                <p>На зустрічі ви розберете свій запит разом з Анею-Марією та отримаєте письмову Карту з подальшими кроками.</p>
-                <ul class="offer-value-list">
-                  <li>Що у вашій ситуації варто перевірити насамперед</li>
-                  <li>Яку роль може мати біорегенерація та де її межі</li>
-                  <li>У якій послідовності діяти без випадкових витрат</li>
-                </ul>
-                <p class="price-compare">Формат доступний для обмеженої кількості учасниць, адже Аня-Марія розбирає кожен запит особисто. Запис ні до чого не зобов’язує.</p>
-              </aside>
-              <div class="result-actions">
-                <a class="button text-action" href="#faq">Прочитати FAQ</a>
-                <button class="button text-action" type="button" id="edit-answers">Змінити відповіді</button>
-              </div>
-            </div>
-          </section>
-
-            <p class="sr-only" id="quiz-announcer" role="status" aria-live="polite"></p>
+        <figure class="feature-media feature-media--hero-editorial media--bleed-mobile feature-media--has-overlay" style="--media-position:50% 36%"><img src="landing-references/assets/anna-maria-laugh.jpg" alt="Анна-Марія у робочому кабінеті в Кракові" width="1170" height="1400"><figcaption class="media-overlay"><span>Анна-Марія</span><strong>Косметолог у Кракові</strong></figcaption></figure>
+        <div class="hero-support">
+          <p class="lede">На безоплатній консультації ви дізнаєтеся, яка процедура може підійти, скільки візитів може знадобитися і скільки це коштуватиме.</p>
+          <div class="hero-actions">
+            <button class="button" type="button" data-open-lead data-cta-position="hero">Записатися на консультацію</button>
+            <p class="microcopy">Запис ні до чого не зобов’язує.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <figure class="photo-ribbon photo-ribbon--consultation">
-      <img src="landing-references/assets/anna-maria-treatment.jpg" width="1170" height="1400" loading="lazy" alt="Аня-Марія уважно працює з клієнткою у своєму кабінеті">
-      <div class="photo-ribbon-copy" aria-hidden="true">
-        <span>Реальна робота</span>
-        <strong>Спочатку — уважна оцінка запиту</strong>
-      </div>
-      <figcaption>Реальна фотографія Ані-Марії під час роботи з клієнткою.</figcaption>
-    </figure>
-
-    <section class="section" aria-labelledby="map-title">
+    <section class="section section--paper" aria-labelledby="problems-title">
       <div class="shell">
-        <h2 id="map-title">Що буде у вашій Карті</h2>
-        <p class="section-lead">Не список процедур, а короткий персональний маршрут, з яким легше прийняти спокійне рішення.</p>
-        <ol class="map-list">
-          <li><span>01</span><strong>Що у вашому запиті справді варто оцінити</strong></li>
-          <li><span>02</span><strong>Чи є сенс розглядати біорегенерацію</strong></li>
-          <li><span>03</span><strong>Де проходять межі цього методу</strong></li>
-          <li><span>04</span><strong>На що вам не потрібно витрачати гроші</strong></li>
-          <li><span>05</span><strong>Який наступний крок буде доречним</strong></li>
-        </ol>
-        <div class="section-quiz-cta">
-          <p>Три короткі відповіді, номер телефону — і ваш персональний напрямок відкриється на екрані.</p>
-          <button class="button js-quiz-action" type="button">Отримати мій напрямок</button>
+        <header class="section-head">
+          <p class="eyebrow">Знайомі запити</p>
+          <h2 id="problems-title">Що саме вас турбує</h2>
+        </header>
+        <div class="problem-grid">
+  <article class="problem-card">
+    <span class="card-number" aria-hidden="true">01</span>
+    <h3>Втомлений вигляд</h3>
+    <p>Відпочили, а обличчя однаково виглядає втомленим.</p>
+  </article>
+  <article class="problem-card">
+    <span class="card-number" aria-hidden="true">02</span>
+    <h3>Темні кола</h3>
+    <p>Зона під очима виглядає темнішою навіть із макіяжем.</p>
+  </article>
+  <article class="problem-card">
+    <span class="card-number" aria-hidden="true">03</span>
+    <h3>Суха й тонка шкіра</h3>
+    <p>Консилер підкреслює сухість і текстуру.</p>
+  </article>
+  <article class="problem-card">
+    <span class="card-number" aria-hidden="true">04</span>
+    <h3>Дрібні зморшки</h3>
+    <p>Навколо очей з’явилися лінії, шкіра стала менш пружною.</p>
+  </article></div>
+        <p class="problem-contrast">Схожі прояви можуть мати різні причини. Тому Анна-Марія підбирає процедуру після особистої оцінки.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="consult-title">
+      <div class="shell consult-layout">
+        <div class="consult-heading">
+          <p class="eyebrow">Як проходить консультація</p>
+          <h2 id="consult-title">Що буде на консультації</h2>
+          <p class="lede">Ви отримаєте конкретні відповіді замість списку випадкових процедур.</p>
+        </div>
+        <figure class="feature-media feature-media--process-feature media--bleed-mobile feature-media--has-overlay" style="--media-position:50% 48%"><img src="landing-references/assets/anna-maria-treatment.jpg" alt="Анна-Марія працює з клієнткою у косметологічному кабінеті" width="1170" height="1400" loading="lazy"><figcaption class="media-overlay"><span>Спочатку - оцінка</span><strong>Потім - процедура</strong></figcaption></figure>
+        <div class="consult-details">
+          <ol class="step-list">
+  <li>
+    <span class="step-number" aria-hidden="true">01</span>
+    <div><strong>Розмова</strong><p>Покажете, що турбує, і розкажете, що вже пробували.</p></div>
+  </li>
+  <li>
+    <span class="step-number" aria-hidden="true">02</span>
+    <div><strong>Оцінка</strong><p>Анна-Марія огляне зону очей і пояснить можливості та обмеження.</p></div>
+  </li>
+  <li>
+    <span class="step-number" aria-hidden="true">03</span>
+    <div><strong>План</strong><p>Дізнаєтеся рекомендований метод, препарат, орієнтовний курс, вартість і догляд.</p></div>
+  </li></ol>
+          <div class="consult-cta"><button class="button" type="button" data-open-lead data-cta-position="plan">Обговорити свій запит з Анною-Марією</button></div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="trust-title">
-      <div class="trust-portrait">
-        <img src="landing-references/assets/anna-maria-profile.jpg" width="1170" height="1400" loading="lazy" alt="Аня-Марія у своєму робочому кабінеті">
-        <div class="trust-portrait-copy">
-          <h2 id="trust-title">Чому ваш запит розбиратиме саме Аня-Марія</h2>
-          <p class="section-lead">Не швидкий продаж процедури, а підготовка, практика й уміння пояснити, що справді має сенс у вашій ситуації.</p>
-        </div>
-      </div>
+    <section class="section section--ink" aria-labelledby="methods-title">
       <div class="shell">
-        <div class="proof-ledger" aria-label="Перевірені факти про Аню-Марію">
-          <article class="proof-item">
-            <strong>5 років профільного навчання</strong>
-            <p>Косметологія на факультеті рухової реабілітації: анатомія, фізіологія, практичні години та робота з тілом як цілісною системою.</p>
-          </article>
-          <article class="proof-item">
-            <strong>3 роки практичної роботи</strong>
-            <p>Досвід у салонах Кракова та практика під Варшавою дали Ані-Марії можливість бачити різні запити й не підганяти кожну клієнтку під одну процедуру.</p>
-          </article>
-          <article class="proof-item">
-            <strong>Наукова робота та KPP</strong>
-            <p>Півтора року досліджень про зв’язок харчування, активності, метаболізму й стану шкіри. KPP означає державну підготовку з кваліфікованої першої допомоги.</p>
-          </article>
+        <header class="section-head">
+          <p class="eyebrow">Можливі методи</p>
+          <h2 id="methods-title">Які варіанти можна розглядати</h2>
+          <p class="lede">Остаточний вибір залежить від стану шкіри й вашого запиту.</p>
+        </header>
+        <div class="method-grid">
+  <article class="method-card">
+    <span>Варіант 01</span>
+    <h3>Мезотерапія</h3>
+    <p>Для роботи зі зволоженням і якістю шкіри залежно від препарату.</p>
+  </article>
+  <article class="method-card">
+    <span>Варіант 02</span>
+    <h3>Біоревіталізація</h3>
+    <p>Один із варіантів для тонкої або зневодненої шкіри.</p>
+  </article>
+  <article class="method-card">
+    <span>Варіант 03</span>
+    <h3>Тканинний стимулятор</h3>
+    <p>Для роботи з якістю та пружністю тканин.</p>
+  </article>
+  <article class="method-card">
+    <span>Інший маршрут</span>
+    <h3>Догляд або інший спеціаліст</h3>
+    <p>Догляд або інший спеціаліст, якщо ін’єкції тут не допоможуть.</p>
+  </article></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="shell about-layout">
+        <div class="about-heading">
+          <p class="eyebrow">Про спеціалістку</p>
+          <h2 id="about-title">Ваш запит особисто розбере Анна-Марія</h2>
+          <p class="lede">Вона пояснює вибір процедури й не пропонує її, якщо не бачить у ній сенсу.</p>
         </div>
-        <div class="section-quiz-cta">
-          <p>Три короткі питання допоможуть перейти від загального відчуття до конкретнішої розмови.</p>
-          <button class="button js-quiz-action" type="button">Перейти до квіза</button>
+        <figure class="feature-media feature-media--profile-feature media--bleed-mobile feature-media--has-overlay" style="--media-position:65% 42%"><img src="landing-references/assets/anna-maria-profile.jpg" alt="Портрет косметолога Анни-Марії" width="1170" height="1400" loading="lazy"><figcaption class="media-overlay"><span>5 років профільного навчання</span><strong>3 роки практики</strong></figcaption></figure>
+        <div class="about-facts">
+          <div class="fact-grid">
+  <article class="fact-card">
+    <span class="card-number" aria-hidden="true">01</span>
+    <h3>5 років профільного навчання</h3>
+    <p>Косметологія на факультеті рухової реабілітації.</p>
+  </article>
+  <article class="fact-card">
+    <span class="card-number" aria-hidden="true">02</span>
+    <h3>3 роки практичної роботи</h3>
+    <p>Досвід у салонах Кракова та практика під Варшавою.</p>
+  </article>
+  <article class="fact-card">
+    <span class="card-number" aria-hidden="true">03</span>
+    <h3>1,5 року наукової роботи</h3>
+    <p>Дослідження про зв’язок харчування, активності, метаболізму та стану шкіри.</p>
+  </article>
+  <article class="fact-card">
+    <span class="card-number" aria-hidden="true">04</span>
+    <h3>KPP - кваліфікована перша допомога</h3>
+    <p>Державна підготовка з кваліфікованої першої допомоги.</p>
+  </article></div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="boundaries-title">
+    <section class="section section--paper" id="faq" aria-labelledby="faq-title">
       <div class="shell">
-        <div class="boundary-layout">
-          <div>
-            <h2 id="boundaries-title">Схожий вигляд може мати різні причини</h2>
-            <p class="section-lead">Тому «Відновлений погляд» починається з оцінки запиту, а не з продажу конкретної процедури.</p>
-          </div>
-          <ul class="boundary-list">
-            <li><strong>Темні кола</strong> можуть бути пов’язані з різними чинниками. Короткого квіза недостатньо, щоб їх розділити.</li>
-            <li><strong>Мішки, набряк або западина</strong> не означають, що біорегенерація буде доречним вибором.</li>
-            <li><strong>Рішення лишається за вами.</strong> Після оцінки ви самі вирішуєте, чи переходити до процедури.</li>
-          </ul>
-        </div>
-        <div class="section-quiz-cta">
-          <p>Квіз не обирає процедуру. Він допомагає зрозуміти, що варто обговорити на особистій оцінці.</p>
-          <button class="button js-quiz-action" type="button">Перейти до квіза</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="process-title">
-      <div class="shell">
-        <h2 id="process-title">Як усе відбувається</h2>
-        <ol class="process-list">
-          <li class="process-item">
-            <h3>Відповідаєте на три питання</h3>
-            <p>Квіз визначає базовий напрямок розмови, але не ставить діагнозу й не призначає процедуру.</p>
-          </li>
-          <li class="process-item">
-            <h3>Залишаєте номер</h3>
-            <p>Номер і згода потрібні, щоб відкрити персональний напрямок та за бажанням перейти до консультації.</p>
-          </li>
-          <li class="process-item">
-            <h3>Отримуєте результат</h3>
-            <p>Одразу після форми відкривається ваш персональний орієнтир — без очікування дзвінка.</p>
-          </li>
-          <li class="process-item">
-            <h3>Отримуєте свою Карту</h3>
-            <p>На консультації ви розбираєте запит, межі методів і зрозумілий наступний крок.</p>
-          </li>
-          <li class="process-item">
-            <h3>Вирішуєте самостійно</h3>
-            <p>Консультація не зобов’язує оплачувати процедуру або курс. Якщо метод не підходить, Аня-Марія чесно пояснить інший маршрут.</p>
-          </li>
-        </ol>
-        <div class="section-quiz-cta">
-          <p>Після трьох відповідей залиште номер — і персональний напрямок одразу відкриється на екрані.</p>
-          <button class="button js-quiz-action" type="button">Отримати мій напрямок</button>
-        </div>
-      </div>
-    </section>
-
-    <figure class="equipment-divider" aria-label="Деталь обладнання у робочому кабінеті Ані-Марії">
-      <img src="landing-references/assets/anna-maria-equipment-detail.jpg" width="1170" height="1400" loading="lazy" alt="Деталь обладнання в робочому кабінеті Ані-Марії">
-    </figure>
-
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="shell">
-        <h2 id="faq-title">Перед розмовою з Анею-Марією</h2>
+        <header class="section-head"><p class="eyebrow">Короткі відповіді</p><h2 id="faq-title">Перед записом</h2></header>
         <div class="faq-list">
-          <details>
-            <summary>Чи квіз означає, що мені потрібна біорегенерація?</summary>
-            <p>Ні. Він лише формує напрямок для розмови. Доречність процедури можна оцінити тільки особисто.</p>
-          </details>
-          <details>
-            <summary>Чи потрібно після консультації купувати процедуру або курс?</summary>
-            <p>Ні. Консультація не зобов’язує до оплати процедури чи курсу. Ви отримуєте Карту й самі вирішуєте, чи йти далі.</p>
-          </details>
-          <details>
-            <summary>Чому консультація безоплатна?</summary>
-            <p>Аня-Марія виділяє обмежену кількість особистих консультацій без оплати. Коли доступні місця заповнюються, безоплатний запис закривається.</p>
-          </details>
-          <details>
-            <summary>Що буде, якщо біорегенерація мені не підходить?</summary>
-            <p>Аня-Марія пояснить, чому метод не відповідає запиту, і запропонує інший напрямок або чесно скаже, що косметологічна процедура тут не потрібна.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section location-section" aria-labelledby="location-title">
-      <div class="shell location-grid">
-        <div>
-          <p class="location-kicker">Краків · особиста консультація</p>
-          <h2 id="location-title">Ваш маршрут до Ані-Марії</h2>
-          <p class="section-lead">Особиста консультація проходить у кабінеті в Кракові. Відкрийте адресу у звичній карті — маршрут побудується від вашого місця.</p>
-          <p class="location-address">
-            <strong>Bolesława Limanowskiego 11</strong>
-            30-551 Kraków
-          </p>
-          <nav class="location-actions" aria-label="Контакти та маршрут">
-            <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x47165b4492866d55:0xd6f3be1892aa011c?sa=X&amp;ved=1t:8290&amp;ictx=111" target="_blank" rel="noopener noreferrer">Google Maps <span class="action-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://maps.apple.com/?q=Boles%C5%82awa%20Limanowskiego%2011%2C%2030-551%20Krak%C3%B3w" target="_blank" rel="noopener noreferrer">Apple Maps <span class="action-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://www.instagram.com/annamaria.labcare/" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                <circle cx="12" cy="12" r="4.1"></circle>
-                <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
-              </svg>
-              <span>@annamaria.labcare</span>
-              <span class="action-arrow" aria-hidden="true">↗</span>
-            </a>
-          </nav>
-        </div>
-
-        <div class="map-visual" id="map-visual" aria-label="Схематичний маршрут до кабінету Ані-Марії на вулиці Bolesława Limanowskiego 11">
-          <svg class="map-art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="800" height="520" fill="#d8d0c4"></rect>
-            <path d="M-40 402 C120 292 205 326 350 244 S590 112 850 174" fill="none" stroke="#c8beb0" stroke-width="58"></path>
-            <path d="M-40 402 C120 292 205 326 350 244 S590 112 850 174" fill="none" stroke="#f5f0e8" stroke-width="40"></path>
-            <path d="M104 -30 C144 115 224 184 345 246 S558 350 620 560" fill="none" stroke="#c8beb0" stroke-width="38"></path>
-            <path d="M104 -30 C144 115 224 184 345 246 S558 350 620 560" fill="none" stroke="#f7f3ec" stroke-width="24"></path>
-            <path d="M-30 88 C180 128 298 108 450 40" fill="none" stroke="#c8beb0" stroke-width="22"></path>
-            <path d="M-30 88 C180 128 298 108 450 40" fill="none" stroke="#eee7dd" stroke-width="13"></path>
-            <path d="M432 548 C454 412 526 330 842 286" fill="none" stroke="#c8beb0" stroke-width="24"></path>
-            <path d="M432 548 C454 412 526 330 842 286" fill="none" stroke="#eee7dd" stroke-width="14"></path>
-            <path d="M0 472 C190 444 302 466 438 540" fill="none" stroke="#c1c8c6" stroke-width="52" opacity="0.62"></path>
-            <g fill="#6d675f" font-family="Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="1.6">
-              <text x="45" y="54">PODGÓRZE</text>
-              <text x="382" y="218" transform="rotate(-27 382 218)">LIMANOWSKIEGO</text>
-            </g>
-            <g fill="#aaa093" opacity="0.7">
-              <rect x="50" y="150" width="86" height="56" rx="5"></rect>
-              <rect x="158" y="158" width="104" height="62" rx="5"></rect>
-              <rect x="592" y="58" width="118" height="70" rx="5"></rect>
-              <rect x="632" y="332" width="110" height="68" rx="5"></rect>
-              <rect x="84" y="354" width="96" height="66" rx="5"></rect>
-            </g>
-          </svg>
-          <div class="map-place" aria-hidden="true">
-            <span class="map-pin">AM</span>
-            <span class="map-place-copy">
-              <strong>Кабінет Ані-Марії</strong>
-              <span>Limanowskiego 11</span>
-            </span>
-          </div>
-          <div class="map-caption">
-            <span class="map-caption-copy">
-              <strong>Відкрити точну карту</strong>
-              <span>Google Maps завантажиться після натискання</span>
-            </span>
-            <button class="map-load" type="button" id="load-map">Відкрити</button>
+  <details>
+    <summary>Яка процедура підійде?<span aria-hidden="true">+</span></summary>
+    <p>Можливі варіанти Анна-Марія визначить після особистої оцінки.</p>
+  </details>
+  <details>
+    <summary>Скільки візитів потрібно?<span aria-hidden="true">+</span></summary>
+    <p>Це залежить від методу, препарату й реакції шкіри. На консультації буде орієнтовна схема.</p>
+  </details>
+  <details>
+    <summary>Скільки це коштуватиме?<span aria-hidden="true">+</span></summary>
+    <p>Орієнтовну повну вартість ви дізнаєтеся до початку процедур.</p>
+  </details>
+  <details>
+    <summary>Що, якщо ін’єкції не підходять?<span aria-hidden="true">+</span></summary>
+    <p>Анна-Марія скаже про це прямо й порадить інший варіант.</p>
+  </details></div>
+        <div class="faq-contact" id="consultation">
+          <div class="contact-layout">
+            <div class="contact-card">
+              <p class="eyebrow">Безоплатна консультація</p>
+              <h2 id="contact-title">Почніть з консультації</h2>
+              <p class="lede">Залиште номер. Анна-Марія зв’яжеться, щоб узгодити час зустрічі в Кракові.</p>
+              <div class="contact-actions"><button class="button" type="button" data-open-lead data-cta-position="final">Залишити номер</button><a class="button button--light" href="https://www.instagram.com/annamaria.labcare/" target="_blank" rel="noreferrer">Instagram</a></div>
+              <p class="microcopy">Після консультації ви самі вирішуєте, чи продовжувати.</p>
+            </div>
+            <div class="contact-meta">
+              <div><p class="eyebrow">Локація</p><strong>Bolesława Limanowskiego 11, 30-551 Kraków</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Boles%C5%82awa%20Limanowskiego%2011%2C%2030-551%20Krak%C3%B3w" target="_blank" rel="noreferrer">Відкрити в Google Maps ↗</a></div>
+              <div><p class="eyebrow">Instagram</p><a href="https://www.instagram.com/annamaria.labcare/" target="_blank" rel="noreferrer">@annamaria.labcare ↗</a></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="closing-title">
-      <div class="shell closing">
-        <div class="closing-copy">
-          <p class="pilot-line" data-pilot-status>Обмежена кількість місць</p>
-          <h2 id="closing-title">Отримайте свій напрямок до того, як витрачати гроші навмання</h2>
-          <p>Три короткі питання й номер телефону відкриють ваш персональний напрямок та можливість отримати Карту на консультації.</p>
-        </div>
-        <button class="button" type="button" id="final-quiz-action">Отримати мій персональний напрямок</button>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="privacy-note">
-    <div class="shell footer-inner">
-      <a href="https://www.instagram.com/annamaria.labcare/" target="_blank" rel="noopener noreferrer">Instagram @annamaria.labcare ↗</a>
-    </div>
-  </footer>
+  <footer><div class="shell footer-inner"><span>Анна-Марія · косметолог</span><span>Краків</span></div></footer>
 
+  <dialog class="lead-dialog" id="lead-dialog" aria-labelledby="lead-dialog-title">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" aria-label="Закрити" data-close-dialog>×</button>
+      <p class="eyebrow">Безоплатна консультація</p>
+      <h2 id="lead-dialog-title" tabindex="-1">Залиште номер для запису</h2>
+      <p>Анна-Марія зв’яжеться з вами, уточнить зручний час і відповість на організаційні запитання.</p>
+      <form class="lead-form" id="lead-form" novalidate>
+        <label for="phone">Номер телефону</label>
+        <div class="phone-row"><select id="phone-country" name="country" aria-label="Код країни"><option value="+48" selected>PL +48</option><option value="+380">UA +380</option></select><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="512 345 678" pattern="[0-9 ]{9,14}" required></div>
+        <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>Погоджуюся, щоб Анна-Марія зв’язалася зі мною за цим номером щодо консультації.</span></label>
+        <button class="button" type="submit">Залишити номер для запису</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="fallback-box" id="fallback-box" hidden>Не вдалося надіслати запит. Спробуйте ще раз або напишіть Анні-Марії в <a href="https://www.instagram.com/annamaria.labcare/" target="_blank" rel="noreferrer">Instagram</a>.</div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="landing-config">{"version":1,"endpoint":"","demoMode":true,"neutralAngles":["direct","a01","a02","a03","a04"]}</script>
   <script>
     (() => {
-      'use strict';
-
-      const screens = {
-        q1: document.getElementById('screen-q1'),
-        q2: document.getElementById('screen-q2'),
-        q3: document.getElementById('screen-q3'),
-        result: document.getElementById('screen-result')
+      const config = JSON.parse(document.querySelector("#landing-config").textContent);
+      const dialog = document.querySelector("#lead-dialog");
+      const form = document.querySelector("#lead-form");
+      const phone = document.querySelector("#phone");
+      const country = document.querySelector("#phone-country");
+      const status = document.querySelector("#form-status");
+      const fallback = document.querySelector("#fallback-box");
+      const emit = (name, detail = {}) => window.dispatchEvent(new CustomEvent("anna:landing", { detail: { name, ...detail } }));
+      const showThankYou = () => {
+        form.innerHTML = `
+          <div class="fallback-box">
+            <strong>Дякую, запит прийнято.</strong><br>
+            Анна-Марія зв’яжеться з вами, щоб узгодити зручний час консультації.
+          </div>`;
       };
 
-      const state = {
-        screen: 'q1',
-        q1: null,
-        q2: null,
-        q3: null,
-        route: null,
-        quizStarted: false,
-        transitioning: false,
-        formOpen: false,
-        submitted: false
-      };
-
-      const routeContent = {
-        skin_quality_discussion: {
-          title: 'Варто перевірити якість шкіри зони очей',
-          copy: 'Втомлений вигляд або зміни текстури майже не залежать від відпочинку. Тут важливо спершу з’ясувати причину, а вже потім обирати метод.',
-        },
-        assessment_before_method: {
-          title: 'Не варто починати з вибору процедури',
-          copy: 'Темні кола, набряк, мішки або западина можуть мати різні причини. Тому спершу варто оцінити сам запит, не обираючи біорегенерацію наперед.',
-        },
-        variable_or_unclear: {
-          title: 'Спочатку варто уточнити сам запит',
-          copy: 'Якщо вигляд змінюється після відпочинку або його важко оцінити, однієї процедури навмання краще не обирати. Спершу потрібно зрозуміти, що саме впливає на зону очей.'
-        }
-      };
-
-      const personalizationContent = {
-        fit_clarity: 'Ви обрали ясність щодо методу. Аня-Марія прямо пояснить, чи є сенс розглядати біорегенерацію у вашій ситуації.',
-        step_plan: 'Ви обрали зрозумілий план. У ньому буде видно, що робити зараз, що можна відкласти й на що не варто витрачатися.',
-        no_pressure: 'Ви обрали чесну думку без тиску. Якщо процедура вам не потрібна, Аня-Марія скаже про це прямо. Рішення залишиться за вами.'
-      };
-
-      const stepLabel = document.getElementById('quiz-step-label');
-      const quizPanel = document.getElementById('quiz');
-      const resultGate = document.getElementById('result-gate');
-      const resultContent = document.getElementById('result-content');
-      const resultTitle = document.getElementById('result-title');
-      const resultCopy = document.getElementById('result-copy');
-      const resultPersonalization = document.getElementById('result-personalization');
-      const contactForm = document.getElementById('contact-form');
-      const phoneInput = document.getElementById('phone-number');
-      const phoneCountry = document.getElementById('phone-country');
-      const countryPicker = document.getElementById('country-picker');
-      const countryTrigger = document.getElementById('country-trigger');
-      const countryCurrent = document.getElementById('country-current');
-      const countryMenu = document.getElementById('country-menu');
-      const countryOptions = [...document.querySelectorAll('.country-option')];
-      const phoneError = document.getElementById('phone-error');
-      const consentInput = document.getElementById('contact-consent');
-      const consentError = document.getElementById('consent-error');
-      const formStatus = document.getElementById('form-status');
-      const submitButton = contactForm.querySelector('button[type="submit"]');
-      const announcer = document.getElementById('quiz-announcer');
-      const finalQuizAction = document.getElementById('final-quiz-action');
-      const mapVisual = document.getElementById('map-visual');
-      const loadMapButton = document.getElementById('load-map');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      function renderPilotCapacity() {
-        document.querySelectorAll('[data-pilot-status]').forEach((element) => {
-          element.textContent = 'Обмежена кількість місць';
-        });
-      }
-
-      function emit(name, payload = {}) {
-        window.dispatchEvent(new CustomEvent('annaPrototypeEvent', {
-          detail: { name, ...payload }
-        }));
-      }
-
-      function announce(message) {
-        announcer.textContent = '';
-        window.setTimeout(() => { announcer.textContent = message; }, 20);
-      }
-
-      function setSelected(question, value) {
-        document.querySelectorAll(`[data-question="${question}"]`).forEach((button) => {
-          button.setAttribute('aria-pressed', String(button.dataset.value === value));
-        });
-      }
-
-      function setOptionsDisabled(disabled) {
-        document.querySelectorAll('.option').forEach((button) => {
-          button.disabled = disabled;
-        });
-      }
-
-      function focusScreen(screen) {
-        const heading = [...screen.querySelectorAll('h2[tabindex="-1"]')]
-          .find((element) => !element.closest('[hidden]'));
-        if (heading) heading.focus({ preventScroll: true });
-      }
-
-      function showScreen(name, options = {}) {
-        const { focus = true, emitView = true } = options;
-        Object.entries(screens).forEach(([key, element]) => {
-          element.hidden = key !== name;
-        });
-        state.screen = name;
-        const stepCopy = {
-          q1: '1 з 3',
-          q2: '2 з 3',
-          q3: state.q2 ? '3 з 3' : '2 з 2',
-          result: state.submitted ? 'Ваш результат' : 'Останній крок'
-        };
-        const labelIds = {
-          q1: 'q1-title',
-          q2: 'q2-title',
-          q3: 'q3-title',
-          result: state.submitted ? 'result-title' : 'contact-title'
-        };
-        stepLabel.textContent = stepCopy[name];
-        quizPanel.setAttribute('aria-labelledby', labelIds[name]);
-
-        if (name === 'q1') setSelected('q1', state.q1);
-        if (name === 'q2') setSelected('q2', state.q2);
-        if (name === 'q3') setSelected('q3', state.q3);
-        if (name === 'result') renderResult();
-
-        if (emitView && (name === 'q1' || name === 'q2' || name === 'q3')) {
-          emit('quiz_question_view', { question_id: name });
-        }
-
-        if (focus) focusScreen(screens[name]);
-      }
-
-      function resolveRoute(q1, q2) {
-        if (q1 === 'circles' || q1 === 'other_or_mixed') return 'assessment_before_method';
-        if ((q1 === 'tired' || q1 === 'texture') && (q2 === 'unchanged' || q2 === 'partly_better')) {
-          return 'skin_quality_discussion';
-        }
-        if ((q1 === 'tired' || q1 === 'texture') && q2 === 'variable_or_unsure') {
-          return 'variable_or_unclear';
-        }
-        return null;
-      }
-
-      function renderResult() {
-        const content = routeContent[state.route];
-        if (!content) return;
-        resultTitle.textContent = content.title;
-        resultCopy.textContent = content.copy;
-        resultPersonalization.textContent = personalizationContent[state.q3] || '';
-        resultGate.hidden = state.submitted;
-        resultContent.hidden = !state.submitted;
-        contactForm.hidden = state.submitted;
-        stepLabel.textContent = state.submitted ? 'Готово' : 'Останній крок';
-        quizPanel.setAttribute('aria-labelledby', state.submitted ? 'result-title' : 'contact-title');
-        finalQuizAction.textContent = state.submitted ? 'Повернутися до результату' : 'Відкрити мій напрямок';
-      }
-
-      function finishQuiz(route) {
-        state.route = route;
-        state.formOpen = true;
-        state.submitted = false;
-        resultGate.hidden = false;
-        resultContent.hidden = true;
-        contactForm.hidden = false;
-        showScreen('result', { focus: false, emitView: false });
-        emit('contact_form_open', { route_code: route });
-        announce('Квіз завершено. Залиште номер, щоб відкрити персональну рекомендацію.');
-        requestAnimationFrame(() => focusPhoneField());
-      }
-
-      function clearFormState() {
-        state.formOpen = false;
-        contactForm.hidden = true;
-        resultGate.hidden = false;
-        resultContent.hidden = true;
-        consentInput.checked = false;
-        phoneError.hidden = true;
-        consentError.hidden = true;
-        formStatus.textContent = '';
-        state.submitted = false;
-        submitButton.disabled = false;
-      }
-
-      function moveAfterAnswer(question, value) {
-        if (question === 'q1') {
-          state.q1 = value;
-          state.q2 = null;
-          state.q3 = null;
-          state.route = null;
-          clearFormState();
-          setSelected('q1', value);
-        } else if (question === 'q2') {
-          state.q2 = value;
-          state.q3 = null;
-          state.route = null;
-          clearFormState();
-          setSelected('q2', value);
-        } else {
-          state.q3 = value;
-          state.route = null;
-          clearFormState();
-          setSelected('q3', value);
-        }
-
-        const delay = reduceMotion.matches ? 0 : 180;
-        window.setTimeout(() => {
-          if (question === 'q1' && (value === 'tired' || value === 'texture')) {
-            showScreen('q2');
-          } else if (question === 'q1' || question === 'q2') {
-            showScreen('q3');
-          } else {
-            finishQuiz(resolveRoute(state.q1, state.q2));
-          }
-          state.transitioning = false;
-          setOptionsDisabled(false);
-        }, delay);
-      }
-
-      document.querySelectorAll('.option').forEach((button) => {
-        button.addEventListener('click', () => {
-          if (state.transitioning) return;
-          if (!state.quizStarted) {
-            state.quizStarted = true;
-            emit('quiz_start');
-          }
-          state.transitioning = true;
-          setOptionsDisabled(true);
-          moveAfterAnswer(button.dataset.question, button.dataset.value);
-        });
-      });
-
-      document.querySelector('[data-back="q1"]').addEventListener('click', () => {
-        clearFormState();
-        showScreen('q1');
-      });
-
-      document.getElementById('q3-back').addEventListener('click', () => {
-        clearFormState();
-        showScreen(state.q2 ? 'q2' : 'q1');
-      });
-
-      document.getElementById('edit-answers').addEventListener('click', () => {
-        clearFormState();
-        showScreen('q3');
-      });
-
-      document.getElementById('close-contact-form').addEventListener('click', () => {
-        clearFormState();
-        showScreen('q3');
-      });
-
-      const phoneFormats = {
-        PL: { prefix: '+48', placeholder: '512 345 678', groups: [3, 3, 3] },
-        UA: { prefix: '+380', placeholder: '67 123 45 67', groups: [2, 3, 2, 2] }
-      };
-
-      function inferPhoneCountry() {
-        try {
-          const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-          if (/Kyiv|Kiev|Uzhgorod|Zaporizhzhia|Zaporozhye|Simferopol/i.test(timeZone)) return 'UA';
-        } catch (_) {
-          // If browser geography is unavailable, Poland remains the default.
-        }
-        return 'PL';
-      }
-
-      function formatPhoneNational(value, country) {
-        const format = phoneFormats[country] || phoneFormats.PL;
-        let digits = value.replace(/\D/g, '');
-        const prefixDigits = format.prefix.replace(/\D/g, '');
-        if (digits.length > 9 && digits.startsWith(prefixDigits)) {
-          digits = digits.slice(prefixDigits.length);
-        }
-        digits = digits.slice(0, 9);
-
-        const parts = [];
-        let offset = 0;
-        format.groups.forEach((size) => {
-          const part = digits.slice(offset, offset + size);
-          if (part) parts.push(part);
-          offset += size;
-        });
-        return parts.join(' ');
-      }
-
-      function refreshPhoneControl() {
-        const format = phoneFormats[phoneCountry.value] || phoneFormats.PL;
-        phoneInput.placeholder = format.placeholder;
-        phoneInput.value = formatPhoneNational(phoneInput.value, phoneCountry.value);
-      }
-
-      function syncCountryPicker() {
-        const format = phoneFormats[phoneCountry.value] || phoneFormats.PL;
-        countryCurrent.textContent = `${phoneCountry.value} ${format.prefix}`;
-        countryTrigger.setAttribute('aria-label', `Код країни: ${phoneCountry.value} ${format.prefix}`);
-        countryOptions.forEach((option) => {
-          option.setAttribute('aria-selected', String(option.dataset.country === phoneCountry.value));
-        });
-      }
-
-      function setPhoneCountry(country) {
-        phoneCountry.value = phoneFormats[country] ? country : 'PL';
-        refreshPhoneControl();
-        syncCountryPicker();
-      }
-
-      function openCountryMenu() {
-        countryPicker.classList.add('is-open');
-        countryTrigger.setAttribute('aria-expanded', 'true');
-      }
-
-      function closeCountryMenu({ restoreFocus = false } = {}) {
-        countryPicker.classList.remove('is-open');
-        countryTrigger.setAttribute('aria-expanded', 'false');
-        if (restoreFocus) countryTrigger.focus();
-      }
-
-      setPhoneCountry(inferPhoneCountry());
-
-      countryTrigger.addEventListener('click', () => {
-        if (countryPicker.classList.contains('is-open')) {
-          closeCountryMenu();
-        } else {
-          openCountryMenu();
-        }
-      });
-
-      countryTrigger.addEventListener('keydown', (event) => {
-        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-        event.preventDefault();
-        openCountryMenu();
-        const selectedIndex = Math.max(0, countryOptions.findIndex((option) => option.getAttribute('aria-selected') === 'true'));
-        countryOptions[event.key === 'ArrowDown' ? selectedIndex : Math.max(0, selectedIndex - 1)].focus();
-      });
-
-      countryOptions.forEach((option) => {
-        option.addEventListener('click', () => {
-          setPhoneCountry(option.dataset.country);
-          closeCountryMenu({ restoreFocus: true });
-        });
-      });
-
-      countryMenu.addEventListener('keydown', (event) => {
-        const currentIndex = countryOptions.indexOf(document.activeElement);
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          closeCountryMenu({ restoreFocus: true });
-          return;
-        }
-        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-        event.preventDefault();
-        const direction = event.key === 'ArrowDown' ? 1 : -1;
-        const nextIndex = (currentIndex + direction + countryOptions.length) % countryOptions.length;
-        countryOptions[nextIndex].focus();
-      });
-
-      document.addEventListener('click', (event) => {
-        if (!countryPicker.contains(event.target)) closeCountryMenu();
-      });
-
-      phoneInput.addEventListener('input', () => {
-        const compact = phoneInput.value.replace(/[\s()\-]/g, '');
-        if (/^\+?380/.test(compact)) {
-          setPhoneCountry('UA');
-        } else if (/^\+?48/.test(compact)) {
-          setPhoneCountry('PL');
-        } else {
-          refreshPhoneControl();
-        }
-      });
-
-      function validPhone(value) {
-        return value.replace(/\D/g, '').length === 9;
-      }
-
-      contactForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        if (state.submitted) return;
-        phoneError.hidden = true;
-        consentError.hidden = true;
-        formStatus.textContent = '';
-        phoneInput.setAttribute('aria-invalid', 'false');
-
-        if (!validPhone(phoneInput.value)) {
-          phoneError.textContent = `Вкажіть 9 цифр номера після ${phoneFormats[phoneCountry.value].prefix}.`;
-          phoneError.hidden = false;
-          phoneInput.setAttribute('aria-invalid', 'true');
-          phoneInput.focus();
-          return;
-        }
-
-        if (!consentInput.checked) {
-          consentError.textContent = 'Підтвердьте згоду на контакт за цим номером.';
-          consentError.hidden = false;
-          consentInput.focus();
-          return;
-        }
-
-        emit('lead_form_submit', { sent: false, prototype: true });
-        state.submitted = true;
-        submitButton.disabled = true;
-        formStatus.textContent = 'Це демонстраційна версія. Запит нікуди не надіслано.';
-        renderResult();
-        emit('quiz_result_view', { route_code: state.route });
-        announce('Дякую, квіз завершено. Персональний результат відкрито. У демонстраційній версії номер нікуди не надсилається.');
+      const open = (event) => {
+        event?.preventDefault();
+        const position = event?.currentTarget?.dataset.ctaPosition || "unknown";
+        if (!dialog.open) dialog.showModal();
         requestAnimationFrame(() => {
-          focusActiveQuiz();
-          resultTitle.focus({ preventScroll: true });
+          if (matchMedia("(min-width: 48rem)").matches) phone.focus({ preventScroll: true });
+          else document.querySelector("#lead-dialog-title").focus({ preventScroll: true });
         });
-      });
+        emit("contact_form_open", { angle: new URLSearchParams(location.search).get("a") || "direct", position });
+      };
 
-      function focusActiveQuiz() {
-        const target = state.route ? screens.result : screens[state.screen];
-        const quiz = document.getElementById('quiz');
-        const header = document.querySelector('.site-header');
-        const quizRect = quiz.getBoundingClientRect();
-        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-        const safeTop = Math.max(headerBottom + 16, 16);
-        const safeBottom = 16;
-        const availableHeight = window.innerHeight - safeTop - safeBottom;
-        const quizDocumentTop = window.scrollY + quizRect.top;
-        const centeredOffset = Math.max((availableHeight - quizRect.height) / 2, 0);
-        const scrollTop = Math.max(quizDocumentTop - safeTop - centeredOffset, 0);
+      document.querySelectorAll("[data-open-lead]").forEach((button) => button.addEventListener("click", open));
+      document.querySelector("[data-close-dialog]").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 
-        window.scrollTo({
-          top: scrollTop,
-          behavior: reduceMotion.matches ? 'auto' : 'smooth'
-        });
-        window.setTimeout(() => focusScreen(target), reduceMotion.matches ? 0 : 320);
-      }
+      const countryRules = {
+        "+48": { digits: 9, placeholder: "512 345 678", message: "9 цифр після +48" },
+        "+380": { digits: 9, placeholder: "67 123 45 67", message: "9 цифр після +380" },
+      };
 
-      function focusPhoneField() {
-        const header = document.querySelector('.site-header');
-        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-        const phoneRect = phoneInput.getBoundingClientRect();
-        const safeTop = Math.max(headerBottom + 18, 18);
-        const safeBottom = 18;
-        const availableHeight = window.innerHeight - safeTop - safeBottom;
-        const phoneDocumentTop = window.scrollY + phoneRect.top;
-        const phoneCenterOffset = Math.max((availableHeight - phoneRect.height) / 2, 0);
-        const scrollTop = Math.max(phoneDocumentTop - safeTop - phoneCenterOffset, 0);
+      const formatPhone = () => {
+        const rule = countryRules[country.value];
+        const digits = phone.value.replace(/\D/g, "").slice(0, rule.digits);
+        phone.value = digits.replace(/(\d{3})(?=\d)/g, "$1 ");
+        phone.placeholder = rule.placeholder;
+      };
 
-        window.scrollTo({
-          top: scrollTop,
-          behavior: reduceMotion.matches ? 'auto' : 'smooth'
-        });
-        window.setTimeout(() => phoneInput.focus({ preventScroll: true }), reduceMotion.matches ? 0 : 300);
-      }
+      phone.addEventListener("input", formatPhone);
+      country.addEventListener("change", () => { phone.value = ""; formatPhone(); phone.focus(); });
 
-      document.getElementById('header-quiz-action').addEventListener('click', focusActiveQuiz);
-      document.querySelectorAll('.js-quiz-action').forEach((button) => {
-        button.addEventListener('click', focusActiveQuiz);
-      });
-      finalQuizAction.addEventListener('click', focusActiveQuiz);
-
-      loadMapButton.addEventListener('click', () => {
-        const iframe = document.createElement('iframe');
-        iframe.title = 'Google Maps: Bolesława Limanowskiego 11, Kraków';
-        iframe.src = 'https://www.google.com/maps?q=Boles%C5%82awa+Limanowskiego+11,+30-551+Krak%C3%B3w&output=embed';
-        iframe.loading = 'lazy';
-        iframe.referrerPolicy = 'no-referrer-when-downgrade';
-        iframe.allowFullscreen = true;
-        mapVisual.replaceChildren(iframe);
-        emit('map_load', { provider: 'google' });
-      }, { once: true });
-
-      function initSectionReveals() {
-        if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
-        document.documentElement.classList.add('reveal-ready');
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        fallback.hidden = true;
+        if (!form.reportValidity()) return;
+        const phoneDigits = phone.value.replace(/\D/g, "");
+        const rule = countryRules[country.value];
+        if (phoneDigits.length !== rule.digits) {
+          status.textContent = `Перевірте номер: потрібно ${rule.message}.`;
+          phone.focus();
+          return;
+        }
+        if (config.demoMode) {
+          showThankYou();
+          emit("lead_form_submit", { sent: false, demo: true });
+          return;
+        }
+        if (!config.endpoint) {
+          status.textContent = "Не вдалося надіслати запит. Спробуйте ще раз.";
+          fallback.hidden = false;
+          emit("lead_form_submit", { sent: false, error: "delivery_unavailable" });
+          return;
+        }
+        const button = form.querySelector("button[type='submit']");
+        button.disabled = true;
+        status.textContent = "Надсилаємо запит…";
+        try {
+          const response = await fetch(config.endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone: `${country.value}${phoneDigits}`, consent: true, source: "restored-look", angle: new URLSearchParams(location.search).get("a") || "direct" }),
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-        document.querySelectorAll('.section').forEach((section) => observer.observe(section));
-      }
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          showThankYou();
+          emit("lead_form_submit", { sent: true });
+        } catch {
+          status.textContent = "Не вдалося передати запит.";
+          fallback.hidden = false;
+          emit("lead_form_submit", { sent: false, error: "delivery_failed" });
+        } finally {
+          button.disabled = false;
+        }
+      });
 
-      initSectionReveals();
-      renderPilotCapacity();
-      emit('landing_view');
-      showScreen('q1', { focus: false, emitView: true });
+      emit("landing_view", { angle: new URLSearchParams(location.search).get("a") || "direct" });
     })();
   </script>
 </body>
