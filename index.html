@@ -591,6 +591,53 @@
       margin-top: 1.5rem;
     }
 
+    #result-content:not([hidden]) {
+      animation: completion-reveal 380ms var(--ease) both;
+    }
+
+    .completion-note {
+      display: grid;
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: center;
+      margin: 0 0 1.45rem;
+      padding: 0 0 1.35rem;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .completion-check {
+      width: 2.75rem;
+      height: 2.75rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(144 122 93 / 0.48);
+      border-radius: 50%;
+      background: #ebe1d4;
+      color: #725b42;
+      animation: completion-mark 420ms 90ms var(--ease) both;
+    }
+
+    .completion-check svg { width: 1.25rem; height: 1.25rem; }
+
+    .completion-copy {
+      display: grid;
+      gap: 0.22rem;
+      margin: 0;
+    }
+
+    .completion-copy strong {
+      color: var(--ink);
+      font-size: 1.03rem;
+      font-weight: 700;
+    }
+
+    .completion-copy span {
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
     .pilot-offer {
       margin-top: 1.5rem;
       padding: 1.25rem;
@@ -1095,6 +1142,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes completion-reveal {
+      from { opacity: 0; transform: translateY(0.75rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes completion-mark {
+      from { opacity: 0; transform: scale(0.72) rotate(-9deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+
     .reveal-ready .section:not(.is-visible) {
       opacity: 0;
       transform: translateY(2.4rem);
@@ -1533,22 +1590,67 @@
     }
 
     .pilot-offer {
+      position: relative;
       margin-top: 1.5rem;
       padding: 1.45rem;
-      border: 0;
+      overflow: hidden;
+      border: 1px solid rgb(98 81 61 / 0.3);
       border-radius: 0.45rem;
-      background: var(--ink);
-      color: var(--paper);
-      box-shadow: 0 1.1rem 2.8rem rgb(24 21 18 / 0.16);
+      background: #eee5d9;
+      color: var(--ink);
+      box-shadow: 0 0 0 3px rgb(144 122 93 / 0.06), 0 1rem 2.7rem rgb(69 56 39 / 0.11);
+    }
+
+    .pilot-offer::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0.24rem;
+      background: #9b7451;
     }
 
     .pilot-offer-topline { align-items: baseline; margin-bottom: 1rem; }
-    .pilot-offer-topline span { color: #cdbca7; letter-spacing: 0.11em; }
-    .pilot-offer-topline strong { color: var(--paper); font-size: 0.82rem; font-weight: 650; }
-    .pilot-offer h3 { max-width: 18ch; }
-    .pilot-offer h3 span { display: block; margin-top: 0.18em; color: #d9c2a5; }
-    .pilot-offer p { max-width: 36rem; color: rgb(252 250 245 / 0.74); }
-    .pilot-offer .price-compare { color: var(--paper); font-weight: 590; }
+    .pilot-offer-topline span { color: #7d6248; letter-spacing: 0.11em; }
+    .pilot-offer-topline strong { color: var(--ink); font-size: 0.82rem; font-weight: 650; }
+    .pilot-offer h3 { max-width: 20ch; }
+    .pilot-offer h3 span { display: block; margin-top: 0.18em; color: #7d6043; }
+    .pilot-offer p { max-width: 36rem; color: var(--graphite); }
+    .pilot-offer .price-compare { color: var(--ink); font-weight: 620; }
+
+    .offer-value-list {
+      display: grid;
+      gap: 0.62rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .offer-value-list li {
+      position: relative;
+      padding-left: 1.3rem;
+      color: var(--graphite);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .offer-value-list li::before {
+      content: "";
+      position: absolute;
+      top: 0.58em;
+      left: 0;
+      width: 0.45rem;
+      height: 0.45rem;
+      border: 1px solid #9b7451;
+      background: rgb(252 250 245 / 0.72);
+      transform: rotate(45deg);
+    }
+
+    .prototype-result-note {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
 
     .contact-form {
       padding: 1.25rem;
@@ -2424,6 +2526,17 @@
             </div>
 
             <div id="result-content" hidden>
+              <div class="completion-note">
+                <span class="completion-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.5 9.2 17 19 7"></path>
+                  </svg>
+                </span>
+                <p class="completion-copy">
+                  <strong>Дякую, що пройшли квіз</strong>
+                  <span>Ваш персональний орієнтир готовий. Нижче побачите, що варто перевірити саме у вашому випадку і з чим прийти на консультацію.</span>
+                </p>
+              </div>
               <span class="result-label">Орієнтир, не діагноз</span>
               <h2 id="result-title" tabindex="-1">Ваш результат</h2>
               <p class="result-copy" id="result-copy"></p>
@@ -2434,9 +2547,15 @@
                   <strong data-pilot-status>Обмежена кількість місць</strong>
                 </div>
                 <h3 id="pilot-offer-title">Особиста консультація <span>+ ваша «Карта відновлення погляду»</span></h3>
-                <p>Аня-Марія розбере саме ваш запит, пояснить, що може стояти за втомленим виглядом, і складе зрозумілий маршрут без зайвих процедур.</p>
-                <p class="price-compare">Консультація доступна без оплати для обмеженої кількості учасниць. Процедура та курс не є обов’язковими.</p>
+                <p>На зустрічі Аня-Марія уважно розбере ваш запит. Після розмови у вас буде зрозумілий план, а не ще один список випадкових процедур.</p>
+                <ul class="offer-value-list">
+                  <li>Що може стояти за втомленим виглядом саме у вашому випадку</li>
+                  <li>Чи має сенс біорегенерація і де проходять межі методу</li>
+                  <li>Який наступний крок допоможе не витрачати гроші навмання</li>
+                </ul>
+                <p class="price-compare">Для обмеженої кількості учасниць консультація та Карта доступні без оплати. Запис ні до чого не зобов’язує.</p>
               </aside>
+              <p class="prototype-result-note">Демонстраційна версія: номер телефону не передається Ані-Марії.</p>
               <div class="result-actions">
                 <a class="button text-action" href="#faq">Прочитати FAQ</a>
                 <button class="button text-action" type="button" id="edit-answers">Змінити відповіді</button>
@@ -2831,7 +2950,7 @@
         resultGate.hidden = state.submitted;
         resultContent.hidden = !state.submitted;
         contactForm.hidden = state.submitted;
-        stepLabel.textContent = state.submitted ? 'Ваш результат' : 'Останній крок';
+        stepLabel.textContent = state.submitted ? 'Готово' : 'Останній крок';
         quizPanel.setAttribute('aria-labelledby', state.submitted ? 'result-title' : 'contact-title');
         finalQuizAction.textContent = state.submitted ? 'Повернутися до результату' : 'Відкрити мій напрямок';
       }
@@ -3082,8 +3201,11 @@
         formStatus.textContent = 'Це демонстраційна версія. Запит нікуди не надіслано.';
         renderResult();
         emit('quiz_result_view', { route_code: state.route });
-        announce('Персональний результат відкрито. У демонстраційній версії номер нікуди не надіслано.');
-        resultTitle.focus({ preventScroll: true });
+        announce('Дякую, квіз завершено. Персональний результат відкрито. У демонстраційній версії номер нікуди не надсилається.');
+        requestAnimationFrame(() => {
+          focusActiveQuiz();
+          resultTitle.focus({ preventScroll: true });
+        });
       });
 
       function focusActiveQuiz() {
