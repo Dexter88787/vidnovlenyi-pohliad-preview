@@ -174,6 +174,19 @@ const handleCallback = async (callback) => {
   return answerCallback(callback.id, "Дія не підтримується", true);
 };
 
+export const processTelegramUpdate = async (update) => {
+  if (update?.update_id === undefined) return { ok: false, status: 400 };
+  if (!await recordTelegramUpdate(update.update_id)) return { ok: true, duplicate: true };
+  try {
+    if (update.callback_query) await handleCallback(update.callback_query);
+    else if (update.message?.text) await handleCommand(update.message);
+    return { ok: true };
+  } catch (error) {
+    await releaseTelegramUpdate(update.update_id).catch(() => {});
+    throw error;
+  }
+};
+
 export default async function handler(request, response) {
   if (!methodAllowed(request, response, "POST")) return;
   let webhookSecret;
@@ -186,13 +199,9 @@ export default async function handler(request, response) {
   let update;
   try {
     update = await readJson(request, 64_000);
-    if (update.update_id === undefined) return sendJson(response, 400, { ok: false });
-    if (!await recordTelegramUpdate(update.update_id)) return sendJson(response, 200, { ok: true, duplicate: true });
-    if (update.callback_query) await handleCallback(update.callback_query);
-    else if (update.message?.text) await handleCommand(update.message);
-    return sendJson(response, 200, { ok: true });
+    const result = await processTelegramUpdate(update);
+    return sendJson(response, result.status || 200, result);
   } catch {
-    if (update?.update_id !== undefined) await releaseTelegramUpdate(update.update_id).catch(() => {});
     return sendJson(response, 500, { ok: false });
   }
 }
