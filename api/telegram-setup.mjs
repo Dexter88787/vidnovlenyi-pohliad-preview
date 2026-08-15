@@ -54,10 +54,13 @@ export default async function handler(request, response) {
       requiredEnv("TELEGRAM_CHAT_ID_V1");
       requiredEnv("TELEGRAM_ALLOWED_USER_IDS_V1");
       const secretToken = requiredEnv("TELEGRAM_WEBHOOK_SECRET_V1");
+      const protectionBypass = requiredEnv("VERCEL_AUTOMATION_BYPASS_SECRET");
       const origin = requestOrigin(request);
       if (!origin) return sendJson(response, 400, { ok: false, error: "origin_missing" });
+      const webhookUrl = new URL("/api/telegram-webhook", origin);
+      webhookUrl.searchParams.set("x-vercel-protection-bypass", protectionBypass);
       await telegramRequest("setWebhook", {
-        url: `${origin}/api/telegram-webhook`,
+        url: webhookUrl.toString(),
         secret_token: secretToken,
         allowed_updates: ["message", "callback_query"],
         drop_pending_updates: false,
