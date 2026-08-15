@@ -7,7 +7,7 @@ const sql = () => {
   return client;
 };
 
-export const query = (text, params = []) => sql()(text, params);
+export const query = (text, params = []) => sql().query(text, params);
 
 export const insertLead = async (lead) => {
   const inserted = await query(`
