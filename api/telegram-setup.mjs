@@ -73,9 +73,8 @@ export default async function handler(request, response) {
       let webhookUrl = "";
       if (isPreview) {
         if (!previewAutomationAccess(request)) return sendJson(response, 403, { ok: false });
-        const bypassSecret = requiredEnv("VERCEL_AUTOMATION_BYPASS_SECRET");
-        origin = normalizeOrigin(optionalEnv("VERCEL_BRANCH_URL") || optionalEnv("VERCEL_URL"));
-        webhookUrl = `${origin}/api/telegram-webhook?x-vercel-protection-bypass=${encodeURIComponent(bypassSecret)}`;
+        origin = normalizeOrigin(requiredEnv("TELEGRAM_PUBLIC_PROXY_ORIGIN_V1"));
+        webhookUrl = `${origin}/api/telegram-webhook`;
       } else {
         const setupSecret = requiredEnv("TELEGRAM_SETUP_SECRET_V1");
         if (!request.headers?.["x-telegram-setup-secret"]

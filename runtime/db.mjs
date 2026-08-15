@@ -97,24 +97,24 @@ export const transitionLead = async ({ id, actorId, toStatus, allowedFrom, note 
   return rows[0] || null;
 };
 
-export const confirmSchedule = async ({ id, actorId, date, time, timezone }) => {
+export const confirmSchedule = async ({ id, actorId }) => {
   const rows = await query(`
     WITH previous AS (
       SELECT id, status, meta_consent, event_source_url
       FROM leads
-      WHERE id = $1 AND status = ANY($5::text[])
+      WHERE id = $1 AND status = ANY($3::text[])
       FOR UPDATE
     ), changed AS (
       UPDATE leads
-      SET status = 'scheduled', appointment_date = $2::date, appointment_time = $3::time,
-          appointment_timezone = $4, version = version + 1, updated_at = now()
+      SET status = 'scheduled', appointment_date = NULL, appointment_time = NULL,
+          appointment_timezone = NULL, version = version + 1, updated_at = now()
       FROM previous
       WHERE leads.id = previous.id
       RETURNING leads.*, previous.status AS previous_status,
                 previous.meta_consent AS previous_meta_consent
     ), logged AS (
       INSERT INTO lead_transitions (lead_id, from_status, to_status, actor_telegram_id, note)
-      SELECT id, previous_status, 'scheduled', $6, $7 FROM changed
+      SELECT id, previous_status, 'scheduled', $2, 'booking_confirmed_without_datetime' FROM changed
     ), meta AS (
       INSERT INTO meta_events (
         lead_id, event_id, event_name, event_time, action_source, event_source_url, custom_data
@@ -130,12 +130,8 @@ export const confirmSchedule = async ({ id, actorId, date, time, timezone }) => 
     FROM changed
   `, [
     id,
-    date,
-    time,
-    timezone,
-    ["new", "contacted", "no_response", "scheduled"],
     String(actorId),
-    `${date} ${time} ${timezone}`,
+    ["new", "contacted", "no_response", "no_show", "cancelled"],
   ]);
   return rows[0] || null;
 };
@@ -234,9 +230,17 @@ export const pendingMetaEvents = (limit = 25) => query(`
 `, [limit]);
 
 export const metaStatusForLead = async (leadId) => query(`
-  SELECT event_name, delivery_status, attempts, last_error_code
+  SELECT id, event_name, delivery_status, attempts, last_error_code
   FROM meta_events WHERE lead_id = $1 ORDER BY created_at ASC
 `, [leadId]);
+
+export const latestTransitionForLead = async (leadId) => (await query(`
+  SELECT actor_telegram_id, to_status, created_at
+  FROM lead_transitions
+  WHERE lead_id = $1
+  ORDER BY created_at DESC, id DESC
+  LIMIT 1
+`, [leadId]))[0] || null;
 
 export const recordTelegramUpdate = async (updateId) => {
   const rows = await query(`
