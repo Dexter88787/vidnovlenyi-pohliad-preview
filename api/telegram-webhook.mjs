@@ -41,6 +41,7 @@ const parseDate = (value) => /^\d{8}$/.test(value) ? `${value.slice(0, 4)}-${val
 const parseTime = (value) => /^\d{4}$/.test(value) ? `${value.slice(0, 2)}:${value.slice(2)}` : "";
 const compactDate = (value) => String(value).replaceAll("-", "");
 const compactTime = (value) => String(value).replaceAll(":", "");
+const acknowledgeCallback = (...args) => answerCallback(...args).catch(() => null);
 
 const syncPending = async () => {
   await retryPendingMetaEvents(25);
@@ -88,14 +89,14 @@ const handleCommand = async (message) => {
 const handleCallback = async (callback) => {
   const actorId = callback.from?.id;
   if (!isAllowedTelegramUser(actorId)) {
-    await answerCallback(callback.id, "Немає доступу", true);
+    await acknowledgeCallback(callback.id, "Немає доступу", true);
     return;
   }
   const [action, rawId, arg1, arg2] = String(callback.data || "").split("|");
   const id = Number(rawId);
-  if (!Number.isSafeInteger(id)) return answerCallback(callback.id, "Некоректна дія", true);
+  if (!Number.isSafeInteger(id)) return acknowledgeCallback(callback.id, "Некоректна дія", true);
 
-  if (action === "noop") return answerCallback(callback.id, "Введіть команду, показану на кнопці.");
+  if (action === "noop") return acknowledgeCallback(callback.id, "Введіть команду, показану на кнопці.");
   if (action === "mr") {
     const event = await getMetaEvent(id);
     const result = event ? await deliverMetaEvent(event) : { ok: false };
@@ -103,15 +104,15 @@ const handleCallback = async (callback) => {
       const lead = await getLead(event.lead_id);
       if (lead) await editLeadMessage(lead);
     }
-    return answerCallback(callback.id, result.ok ? "Meta надіслано" : "Meta поки недоступна", !result.ok);
+    return acknowledgeCallback(callback.id, result.ok ? "Meta надіслано" : "Meta поки недоступна", !result.ok);
   }
   if (action === "pc") {
     if (arg1 !== "yes") {
       await cancelPayment({ paymentId: id, actorId });
-      return answerCallback(callback.id, "Оплату не підтверджено");
+      return acknowledgeCallback(callback.id, "Оплату не підтверджено");
     }
     const payment = await confirmPayment({ paymentId: id, actorId });
-    if (!payment) return answerCallback(callback.id, "Оплату вже оброблено", true);
+    if (!payment) return acknowledgeCallback(callback.id, "Оплату вже оброблено", true);
     const lead = await getLead(payment.lead_id);
     let result = { ok: true, skipped: true };
     if (payment.meta_event_id) {
@@ -123,42 +124,42 @@ const handleCallback = async (callback) => {
       }
     }
     await editLeadMessage(await getLead(lead.id));
-    return answerCallback(callback.id, result.ok ? "Оплату й Purchase підтверджено" : "Оплату збережено, Meta очікує повтору");
+    return acknowledgeCallback(callback.id, result.ok ? "Оплату й Purchase підтверджено" : "Оплату збережено, Meta очікує повтору");
   }
 
   const lead = await getLead(id);
-  if (!lead) return answerCallback(callback.id, "Заявку не знайдено", true);
+  if (!lead) return acknowledgeCallback(callback.id, "Заявку не знайдено", true);
 
   if (action === "st" && ["schedule", "reschedule"].includes(arg1)) {
     await editLeadKeyboard(lead, dateKeyboard(lead.id));
-    return answerCallback(callback.id, "Оберіть дату");
+    return acknowledgeCallback(callback.id, "Оберіть дату");
   }
   if (action === "st" && arg1 === "paid") {
-    await answerCallback(callback.id, `Введіть: /pay ${leadCode(lead.id)} 500`, true);
+    await acknowledgeCallback(callback.id, `Введіть: /pay ${leadCode(lead.id)} 500`, true);
     return;
   }
   if (action === "st" && STATUS_TRANSITIONS[arg1]) {
     const changed = await transitionLead({ id: lead.id, actorId, ...STATUS_TRANSITIONS[arg1] });
-    if (!changed) return answerCallback(callback.id, "Статус уже змінився", true);
+    if (!changed) return acknowledgeCallback(callback.id, "Статус уже змінився", true);
     await editLeadMessage(changed);
-    return answerCallback(callback.id, "Статус оновлено");
+    return acknowledgeCallback(callback.id, "Статус оновлено");
   }
   if (action === "d") {
     await editLeadKeyboard(lead, timeKeyboard(lead.id, arg1));
-    return answerCallback(callback.id, "Оберіть час");
+    return acknowledgeCallback(callback.id, "Оберіть час");
   }
   if (action === "t") {
     await editLeadKeyboard(lead, scheduleConfirmKeyboard(lead.id, arg1, arg2));
-    return answerCallback(callback.id, `Перевірте: ${parseDate(arg1)} · ${parseTime(arg2)} · Europe/Warsaw`);
+    return acknowledgeCallback(callback.id, `Перевірте: ${parseDate(arg1)} · ${parseTime(arg2)} · Europe/Warsaw`);
   }
   if (action === "sc") {
     const date = parseDate(arg1);
     const time = parseTime(arg2);
     if (!isValidScheduleDate(date) || !isValidScheduleTime(time)) {
-      return answerCallback(callback.id, "Некоректні дата або час", true);
+      return acknowledgeCallback(callback.id, "Некоректні дата або час", true);
     }
     const scheduled = await confirmSchedule({ id: lead.id, actorId, date, time, timezone: "Europe/Warsaw" });
-    if (!scheduled) return answerCallback(callback.id, "Запис уже змінився", true);
+    if (!scheduled) return acknowledgeCallback(callback.id, "Запис уже змінився", true);
     let metaResult = { ok: true, skipped: true };
     if (scheduled.meta_event_id) {
       try {
@@ -169,9 +170,9 @@ const handleCallback = async (callback) => {
       }
     }
     await editLeadMessage(await getLead(lead.id));
-    return answerCallback(callback.id, metaResult.ok ? "Запис підтверджено" : "Запис збережено, Meta очікує повтору");
+    return acknowledgeCallback(callback.id, metaResult.ok ? "Запис підтверджено" : "Запис збережено, Meta очікує повтору");
   }
-  return answerCallback(callback.id, "Дія не підтримується", true);
+  return acknowledgeCallback(callback.id, "Дія не підтримується", true);
 };
 
 export const processTelegramUpdate = async (update) => {

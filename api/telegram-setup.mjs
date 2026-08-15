@@ -1,14 +1,14 @@
 import {
   methodAllowed,
   optionalEnv,
-  requestOrigin,
   requiredEnv,
   sendJson,
 } from "../runtime/http.mjs";
+import { safeEqual } from "../runtime/security.mjs";
 import { telegramRequest } from "../runtime/telegram.mjs";
 import { processTelegramUpdate } from "./telegram-webhook.mjs";
 
-const isPreview = () => optionalEnv("VERCEL_ENV") === "preview";
+const environment = () => optionalEnv("VERCEL_ENV");
 
 const collectDiscovery = (updates = []) => {
   const chats = new Map();
@@ -34,11 +34,11 @@ const collectDiscovery = (updates = []) => {
 
 export default async function handler(request, response) {
   if (!methodAllowed(request, response, "POST")) return;
-  if (!isPreview()) return sendJson(response, 404, { ok: false });
 
   const action = String(request.body?.action || "discover");
   try {
     if (action === "discover") {
+      if (environment() !== "preview") return sendJson(response, 404, { ok: false });
       const webhook = await telegramRequest("getWebhookInfo", {});
       if (webhook?.url) {
         return sendJson(response, 409, { ok: false, error: "webhook_already_registered" });
@@ -52,11 +52,21 @@ export default async function handler(request, response) {
     }
 
     if (action === "register") {
+      if (environment() !== "production") {
+        return sendJson(response, 409, { ok: false, error: "public_webhook_required" });
+      }
+      const setupSecret = requiredEnv("TELEGRAM_SETUP_SECRET_V1");
+      if (!request.headers?.["x-telegram-setup-secret"]
+        || !safeEqual(request.headers["x-telegram-setup-secret"], setupSecret)) {
+        return sendJson(response, 403, { ok: false });
+      }
       requiredEnv("TELEGRAM_CHAT_ID_V1");
       requiredEnv("TELEGRAM_ALLOWED_USER_IDS_V1");
       const secretToken = requiredEnv("TELEGRAM_WEBHOOK_SECRET_V1");
-      const origin = requestOrigin(request);
-      if (!origin) return sendJson(response, 400, { ok: false, error: "origin_missing" });
+      const origin = requiredEnv("PUBLIC_SITE_ORIGIN_V1").replace(/\/$/, "");
+      if (!origin.startsWith("https://")) {
+        return sendJson(response, 400, { ok: false, error: "public_origin_invalid" });
+      }
       await telegramRequest("setWebhook", {
         url: `${origin}/api/telegram-webhook`,
         secret_token: secretToken,
@@ -67,6 +77,7 @@ export default async function handler(request, response) {
     }
 
     if (action === "poll") {
+      if (environment() !== "preview") return sendJson(response, 404, { ok: false });
       await telegramRequest("deleteWebhook", { drop_pending_updates: false });
       const updates = await telegramRequest("getUpdates", {
         timeout: 0,
@@ -75,7 +86,11 @@ export default async function handler(request, response) {
       });
       let processed = 0;
       let failed = 0;
+      let callbacks = 0;
+      let messages = 0;
       for (const update of updates) {
+        if (update.callback_query) callbacks += 1;
+        else if (update.message) messages += 1;
         try {
           const result = await processTelegramUpdate(update);
           if (result.ok && !result.duplicate) processed += 1;
@@ -96,6 +111,8 @@ export default async function handler(request, response) {
         ok: failed === 0,
         processed,
         failed,
+        callbacks,
+        messages,
       });
     }
 
