@@ -10,6 +10,18 @@ import { processTelegramUpdate } from "./telegram-webhook.mjs";
 
 const environment = () => optionalEnv("VERCEL_ENV");
 
+const normalizeOrigin = (value) => {
+  const raw = String(value || "").trim().replace(/\/$/, "");
+  if (!raw) return "";
+  return raw.startsWith("https://") ? raw : `https://${raw}`;
+};
+
+const previewAutomationAccess = (request) => {
+  const provided = String(request.headers?.["x-vercel-protection-bypass"] || "");
+  const expected = optionalEnv("VERCEL_AUTOMATION_BYPASS_SECRET");
+  return Boolean(provided && expected && safeEqual(provided, expected));
+};
+
 const collectDiscovery = (updates = []) => {
   const chats = new Map();
   const actors = new Set();
@@ -52,23 +64,36 @@ export default async function handler(request, response) {
     }
 
     if (action === "register") {
-      if (environment() !== "production") {
-        return sendJson(response, 409, { ok: false, error: "public_webhook_required" });
+      const currentEnvironment = environment();
+      const isPreview = currentEnvironment === "preview";
+      const isProduction = currentEnvironment === "production";
+      if (!isPreview && !isProduction) return sendJson(response, 404, { ok: false });
+
+      let origin = "";
+      let webhookUrl = "";
+      if (isPreview) {
+        if (!previewAutomationAccess(request)) return sendJson(response, 403, { ok: false });
+        const bypassSecret = requiredEnv("VERCEL_AUTOMATION_BYPASS_SECRET");
+        origin = normalizeOrigin(optionalEnv("VERCEL_BRANCH_URL") || optionalEnv("VERCEL_URL"));
+        webhookUrl = `${origin}/api/telegram-webhook?x-vercel-protection-bypass=${encodeURIComponent(bypassSecret)}`;
+      } else {
+        const setupSecret = requiredEnv("TELEGRAM_SETUP_SECRET_V1");
+        if (!request.headers?.["x-telegram-setup-secret"]
+          || !safeEqual(request.headers["x-telegram-setup-secret"], setupSecret)) {
+          return sendJson(response, 403, { ok: false });
+        }
+        origin = normalizeOrigin(requiredEnv("PUBLIC_SITE_ORIGIN_V1"));
+        webhookUrl = `${origin}/api/telegram-webhook`;
       }
-      const setupSecret = requiredEnv("TELEGRAM_SETUP_SECRET_V1");
-      if (!request.headers?.["x-telegram-setup-secret"]
-        || !safeEqual(request.headers["x-telegram-setup-secret"], setupSecret)) {
-        return sendJson(response, 403, { ok: false });
-      }
+
       requiredEnv("TELEGRAM_CHAT_ID_V1");
       requiredEnv("TELEGRAM_ALLOWED_USER_IDS_V1");
       const secretToken = requiredEnv("TELEGRAM_WEBHOOK_SECRET_V1");
-      const origin = requiredEnv("PUBLIC_SITE_ORIGIN_V1").replace(/\/$/, "");
       if (!origin.startsWith("https://")) {
         return sendJson(response, 400, { ok: false, error: "public_origin_invalid" });
       }
       await telegramRequest("setWebhook", {
-        url: `${origin}/api/telegram-webhook`,
+        url: webhookUrl,
         secret_token: secretToken,
         allowed_updates: ["message", "callback_query"],
         drop_pending_updates: false,
