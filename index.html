@@ -121,6 +121,13 @@
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
     .footer-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
     .footer-action { border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+    .meta-consent { position: fixed; z-index: 20; right: 1rem; bottom: 1rem; width: min(30rem, calc(100% - 2rem)); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem; background: var(--paper); box-shadow: 0 1rem 3rem rgb(26 23 19 / .18); }
+    .meta-consent[hidden] { display: none; }
+    .meta-consent strong { display: block; margin-bottom: .35rem; }
+    .meta-consent p { color: var(--muted); font-size: .85rem; }
+    .meta-consent-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .85rem; }
+    .meta-consent-actions button { min-height: 2.75rem; border: 1px solid var(--line-strong); border-radius: 999px; padding: .55rem .9rem; background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; }
+    .meta-consent-actions [data-meta-allow] { border-color: var(--ink); background: var(--ink); color: white; }
 
     .lead-dialog { width: min(100% - 1rem, 31rem); max-height: calc(100vh - 1rem); overflow: auto; border: 0; border-radius: var(--radius); padding: 0; background: var(--paper); box-shadow: 0 2rem 8rem rgb(0 0 0 / .28); }
     .lead-dialog::backdrop { background: rgb(26 23 19 / .58); backdrop-filter: blur(.3rem); }
@@ -140,12 +147,6 @@
     .fallback-box { margin-top: 1rem; border-left: .2rem solid var(--accent-red); padding: .8rem 1rem; background: var(--paper-deep); }
     .fallback-box a { font-weight: 600; }
     .honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
-    .cookie-banner { position: fixed; z-index: 45; right: 1rem; bottom: 1rem; width: min(calc(100% - 2rem), 33rem); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 1.2rem; background: var(--paper); box-shadow: 0 1.4rem 5rem rgb(25 21 17 / .22); }
-    .cookie-banner h2 { margin-bottom: .7rem; font-size: 1.55rem; letter-spacing: -.025em; }
-    .cookie-banner p { margin-bottom: 1rem; color: var(--muted); font-size: .9rem; }
-    .cookie-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
-    .cookie-actions .button { min-height: 2.9rem; padding: .65rem 1rem; }
-
     @media (min-width: 48rem) {
       .hero-grid { grid-template: "heading media" auto "support media" 1fr / 1.05fr .95fr; gap: 1.5rem 3rem; }
       .hero-heading { grid-area: heading; }
@@ -188,7 +189,7 @@
     }
 
     @media print {
-      .site-header, .button, .lead-dialog, .cookie-banner { display: none !important; }
+      .site-header, .button, .lead-dialog { display: none !important; }
       body { background: white; }
       .section { padding: 2rem 0; }
     }
@@ -383,7 +384,16 @@
     </section>
   </main>
 
-  <footer><div class="shell footer-inner"><span>Анна-Марія · косметолог · Краків</span><span class="footer-actions"><a href="/privacy.html">Політика приватності</a><button class="footer-action" type="button" data-cookie-settings>Налаштування cookies</button></span></div></footer>
+  <footer><div class="shell footer-inner"><span>Анна-Марія · косметолог · Краків</span><span class="footer-actions"><a href="/privacy.html">Політика приватності</a><button class="footer-action" type="button" data-meta-settings>Налаштування Meta-аналітики</button></span></div></footer>
+
+  <aside class="meta-consent" id="meta-consent" aria-labelledby="meta-consent-title" hidden>
+    <strong id="meta-consent-title">Meta-аналітика</strong>
+    <p>Допомагає зрозуміти результативність реклами. Pixel завантажиться лише після вашого дозволу. <a href="/privacy.html">Докладніше</a>.</p>
+    <div class="meta-consent-actions">
+      <button type="button" data-meta-essential>Лише необхідні</button>
+      <button type="button" data-meta-allow>Дозволити Meta-аналітику</button>
+    </div>
+  </aside>
 
   <dialog class="lead-dialog" id="lead-dialog" aria-labelledby="lead-dialog-title">
     <div class="dialog-body">
@@ -403,15 +413,6 @@
     </div>
   </dialog>
 
-  <section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
-    <h2 id="cookie-title">Ви вирішуєте, чи дозволяти Meta-аналітику</h2>
-    <p>Необхідні функції форми працюють завжди. Meta Pixel і Conversions API запускаються лише після вашої згоди. <a href="/privacy.html">Докладніше</a>.</p>
-    <div class="cookie-actions">
-      <button class="button button--light" type="button" data-consent-essential>Лише необхідні</button>
-      <button class="button" type="button" data-consent-meta>Дозволити Meta-аналітику</button>
-    </div>
-  </section>
-
   <script type="application/json" id="landing-config">{"version":2,"source":"restored-look","endpoint":"/api/leads","publicConfigEndpoint":"/api/public-config","viewContentEndpoint":"/api/view-content","consentVersion":"v1","demoMode":false,"neutralAngles":["direct","a01","a02","a03","a04"]}</script>
   <script>
 (() => {
@@ -422,19 +423,21 @@
   const country = document.querySelector("#phone-country");
   const status = document.querySelector("#form-status");
   const fallback = document.querySelector("#fallback-box");
-  const cookieBanner = document.querySelector("#cookie-banner");
+  const metaConsentBox = document.querySelector("#meta-consent");
   const params = new URLSearchParams(location.search);
   const angle = config.neutralAngles.includes(params.get("a")) ? params.get("a") : "direct";
-  const consentStorageKey = `anna_meta_consent_${config.consentVersion}`;
   let submissionId = crypto.randomUUID();
   let formOpenedAt = Date.now();
   let metaReady = false;
   let metaStarting;
+  let publicConfigPromise;
+  let serverViewContentSent = false;
+  const viewContentEventId = crypto.randomUUID();
+  const metaConsentKey = `anna_meta_consent_${config.consentVersion}`;
 
   const emit = (name, detail = {}) => window.dispatchEvent(new CustomEvent("anna:landing", {
     detail: { name, ...detail },
   }));
-  const consentState = () => localStorage.getItem(consentStorageKey) || "unset";
   const readCookie = (name) => document.cookie.split(";").map((item) => item.trim()).find((item) => item.startsWith(`${name}=`))?.slice(name.length + 1) || "";
   const fbc = () => {
     const existing = readCookie("_fbc");
@@ -454,6 +457,41 @@
     fbp: readCookie("_fbp"),
     fbc: fbc(),
   });
+
+  const readMetaChoice = () => {
+    try { return localStorage.getItem(metaConsentKey) || ""; }
+    catch { return ""; }
+  };
+  const saveMetaChoice = (choice) => {
+    try { localStorage.setItem(metaConsentKey, choice); }
+    catch { /* Consent still applies to the current page when storage is unavailable. */ }
+  };
+  const publicConfig = () => {
+    if (!publicConfigPromise) publicConfigPromise = fetch(config.publicConfigEndpoint, { headers: { Accept: "application/json" } })
+      .then(async (response) => ({ response, body: await response.json() }));
+    return publicConfigPromise;
+  };
+  const sendServerViewContent = async (metaConsent) => {
+    if (serverViewContentSent) return true;
+    try {
+      const response = await fetch(config.viewContentEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event_id: viewContentEventId,
+          event_source_url: location.href,
+          meta_consent: metaConsent === true,
+          consent_version: config.consentVersion,
+          fbp: readCookie("_fbp"),
+          fbc: fbc(),
+        }),
+      });
+      if (response.ok) serverViewContentSent = true;
+      return response.ok;
+    } catch {
+      return false;
+    }
+  };
 
   const installPixelBootstrap = () => {
     if (window.fbq) return;
@@ -478,31 +516,18 @@
     if (metaStarting) return metaStarting;
     metaStarting = (async () => {
       try {
-        const response = await fetch(config.publicConfigEndpoint, { headers: { Accept: "application/json" } });
-        const publicConfig = await response.json();
-        if (!response.ok || !publicConfig.tracking_enabled || !publicConfig.pixel_id) return false;
+        if (readMetaChoice() !== "allowed") return false;
+        const { response, body: metaConfig } = await publicConfig();
+        if (!response.ok || !metaConfig.tracking_enabled || !metaConfig.pixel_id) return false;
         installPixelBootstrap();
-        window.fbq("consent", "grant");
-        window.fbq("init", publicConfig.pixel_id);
+        window.fbq("init", metaConfig.pixel_id);
         window.fbq("track", "PageView");
-        const eventId = crypto.randomUUID();
         window.fbq("track", "ViewContent", {
           content_name: "restored-look-landing",
           content_category: "consultation",
-        }, { eventID: eventId });
+        }, { eventID: viewContentEventId });
         metaReady = true;
-        fetch(config.viewContentEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            event_id: eventId,
-            event_source_url: location.href,
-            meta_consent: true,
-            consent_version: config.consentVersion,
-            fbp: readCookie("_fbp"),
-            fbc: fbc(),
-          }),
-        }).catch(() => {});
+        sendServerViewContent(true);
         return true;
       } catch {
         return false;
@@ -511,22 +536,30 @@
     return metaStarting;
   };
 
-  const setConsent = async (value) => {
-    localStorage.setItem(consentStorageKey, value);
-    cookieBanner.hidden = true;
-    if (value === "granted") await enableMeta();
-    else if (window.fbq) {
-      window.fbq("consent", "revoke");
-      for (const name of ["_fbp", "_fbc"]) document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
-    }
-    emit("consent_updated", { meta: value === "granted" });
+  const setMetaChoice = (choice) => {
+    saveMetaChoice(choice);
+    metaConsentBox.hidden = true;
+    if (choice === "allowed") enableMeta();
   };
+  document.querySelector("[data-meta-allow]").addEventListener("click", () => setMetaChoice("allowed"));
+  document.querySelector("[data-meta-essential]").addEventListener("click", () => setMetaChoice("essential"));
+  document.querySelector("[data-meta-settings]").addEventListener("click", () => { metaConsentBox.hidden = false; });
+  if (readMetaChoice() === "allowed") enableMeta();
+  else if (!readMetaChoice()) metaConsentBox.hidden = false;
 
-  document.querySelector("[data-consent-essential]").addEventListener("click", () => setConsent("denied"));
-  document.querySelector("[data-consent-meta]").addEventListener("click", () => setConsent("granted"));
-  document.querySelector("[data-cookie-settings]").addEventListener("click", () => { cookieBanner.hidden = false; });
-  if (consentState() === "unset") cookieBanner.hidden = false;
-  else if (consentState() === "granted") enableMeta();
+  if (params.get("meta_entry") === "1") {
+    const cleanUrl = new URL(location.href);
+    cleanUrl.searchParams.delete("meta_entry");
+    history.replaceState({}, "", `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
+    const sendVisibleEntry = () => {
+      if (document.visibilityState !== "visible") return;
+      setTimeout(() => {
+        if (document.visibilityState === "visible") sendServerViewContent(false);
+      }, 1_200);
+    };
+    if (document.visibilityState === "visible") sendVisibleEntry();
+    else document.addEventListener("visibilitychange", sendVisibleEntry, { once: true });
+  }
 
   const showThankYou = () => {
     form.innerHTML = `<div class="fallback-box"><strong>Дякую, запит прийнято.</strong><br>Анна-Марія зв’яжеться з вами, щоб узгодити зручний час консультації.</div>`;
@@ -581,7 +614,7 @@
     button.disabled = true;
     status.textContent = "Надсилаємо запит…";
     try {
-      const metaConsent = consentState() === "granted" && await enableMeta();
+      const metaConsent = readMetaChoice() === "allowed" ? await enableMeta() : false;
       const response = await fetch(config.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

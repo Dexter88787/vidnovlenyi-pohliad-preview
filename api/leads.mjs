@@ -25,6 +25,7 @@ import {
 } from "../runtime/security.mjs";
 import { deliverMetaEvent, enqueueLeadMetaEvent } from "../runtime/meta.mjs";
 import { sendLeadMessage } from "../runtime/telegram.mjs";
+import { hasMetaEntryConsent } from "../runtime/meta-entry.mjs";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ATTRIBUTION_FIELDS = [
@@ -85,9 +86,10 @@ export default async function handler(request, response) {
     const phoneHash = hmacSha256(phone, process.env.LEAD_HASH_SECRET_V1);
     const externalId = sha256(`lead:${body.submission_id}`);
     const consentVersion = safeText(body.consent_version, 40) || "v1";
-    const metaConsent = body.meta_consent === true
-      && optionalEnv("PRIVACY_NOTICE_READY_V1") === "true"
-      && consentVersion === optionalEnv("CONSENT_VERSION_V1", "v1");
+    const signedEntry = hasMetaEntryConsent(request, optionalEnv("META_ENTRY_TOKEN_SECRET_V1"));
+    const metaConsent = Boolean(optionalEnv("META_PIXEL_ID_V1"))
+      && consentVersion === optionalEnv("CONSENT_VERSION_V1", "v1")
+      && (body.meta_consent === true || Boolean(signedEntry));
     const expectedOrigin = process.env.PUBLIC_SITE_ORIGIN_V1 || "";
     const result = await insertLead({
       submissionId: body.submission_id,
