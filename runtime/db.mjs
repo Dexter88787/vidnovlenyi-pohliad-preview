@@ -252,6 +252,14 @@ export const releaseTelegramUpdate = (updateId) => query(`
 `, [String(updateId)]);
 
 export const healthCheck = async () => {
-  const rows = await query("SELECT 1 AS ok");
-  return rows[0]?.ok === 1;
+  const rows = await query(`
+    SELECT
+      to_regclass('public.schema_migrations') IS NOT NULL
+      AND to_regclass('public.leads') IS NOT NULL
+      AND to_regclass('public.lead_transitions') IS NOT NULL
+      AND to_regclass('public.meta_events') IS NOT NULL
+      AND to_regclass('public.telegram_updates') IS NOT NULL
+      AND to_regclass('public.payments') IS NOT NULL AS ok
+  `);
+  return rows[0]?.ok === true;
 };
