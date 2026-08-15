@@ -88,20 +88,25 @@ export default async function handler(request, response) {
       let failed = 0;
       let callbacks = 0;
       let messages = 0;
-      for (const update of updates) {
+      let lastAcknowledgedUpdateId = null;
+      const failureCodes = [];
+      const orderedUpdates = [...updates].sort((left, right) => Number(left.update_id) - Number(right.update_id));
+      for (const update of orderedUpdates) {
         if (update.callback_query) callbacks += 1;
         else if (update.message) messages += 1;
         try {
           const result = await processTelegramUpdate(update);
           if (result.ok && !result.duplicate) processed += 1;
-        } catch {
+          if (result.ok) lastAcknowledgedUpdateId = Number(update.update_id);
+        } catch (error) {
           failed += 1;
+          failureCodes.push(String(error?.message || "telegram_update_failed").slice(0, 80));
+          break;
         }
       }
-      if (updates.length) {
-        const offset = Math.max(...updates.map((update) => Number(update.update_id))) + 1;
+      if (Number.isSafeInteger(lastAcknowledgedUpdateId)) {
         await telegramRequest("getUpdates", {
-          offset,
+          offset: lastAcknowledgedUpdateId + 1,
           timeout: 0,
           limit: 1,
           allowed_updates: ["message", "callback_query"],
@@ -113,6 +118,8 @@ export default async function handler(request, response) {
         failed,
         callbacks,
         messages,
+        retry_pending: failed > 0,
+        failure_codes: failureCodes,
       });
     }
 

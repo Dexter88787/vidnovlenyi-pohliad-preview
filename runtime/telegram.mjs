@@ -22,6 +22,11 @@ export const telegramRequest = async (method, payload) => {
     signal: AbortSignal.timeout(3_500),
   });
   const result = await response.json().catch(() => ({}));
+  if (!response.ok
+    && /^editMessage/.test(method)
+    && /message is not modified/i.test(String(result.description || ""))) {
+    return result.result ?? true;
+  }
   if (!response.ok || !result.ok) throw new Error(`telegram_${method}_failed`);
   return result.result;
 };
