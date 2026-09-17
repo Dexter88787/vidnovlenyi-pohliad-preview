@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="light">
   <title>Відновлений погляд | Анна-Марія, косметолог у Кракові</title>
   <style>
-    @font-face { font-family: "Inter Tight"; src: url("landing-references/assets/fonts/inter-tight-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-    @font-face { font-family: "Inter Tight"; src: url("landing-references/assets/fonts/inter-tight-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-    @font-face { font-family: "Inter"; src: url("landing-references/assets/fonts/inter-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "Inter"; src: url("landing-references/assets/fonts/inter-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Inter Tight"; src: url("assets/fonts/inter-tight-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Inter Tight"; src: url("assets/fonts/inter-tight-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 
     :root {
       --canvas: #f2ede5;
@@ -119,6 +119,15 @@
     .contact-meta a { text-underline-offset: .25em; }
     footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .85rem; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .footer-action { border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+    .meta-consent { position: fixed; z-index: 20; right: 1rem; bottom: 1rem; width: min(30rem, calc(100% - 2rem)); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem; background: var(--paper); box-shadow: 0 1rem 3rem rgb(26 23 19 / .18); }
+    .meta-consent[hidden] { display: none; }
+    .meta-consent strong { display: block; margin-bottom: .35rem; }
+    .meta-consent p { color: var(--muted); font-size: .85rem; }
+    .meta-consent-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .85rem; }
+    .meta-consent-actions button { min-height: 2.75rem; border: 1px solid var(--line-strong); border-radius: 999px; padding: .55rem .9rem; background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; }
+    .meta-consent-actions [data-meta-allow] { border-color: var(--ink); background: var(--ink); color: white; }
 
     .lead-dialog { width: min(100% - 1rem, 31rem); max-height: calc(100vh - 1rem); overflow: auto; border: 0; border-radius: var(--radius); padding: 0; background: var(--paper); box-shadow: 0 2rem 8rem rgb(0 0 0 / .28); }
     .lead-dialog::backdrop { background: rgb(26 23 19 / .58); backdrop-filter: blur(.3rem); }
@@ -137,7 +146,7 @@
     .form-status { min-height: 1.5rem; margin: .75rem 0 0; color: var(--muted); font-size: .83rem; }
     .fallback-box { margin-top: 1rem; border-left: .2rem solid var(--accent-red); padding: .8rem 1rem; background: var(--paper-deep); }
     .fallback-box a { font-weight: 600; }
-
+    .honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
     @media (min-width: 48rem) {
       .hero-grid { grid-template: "heading media" auto "support media" 1fr / 1.05fr .95fr; gap: 1.5rem 3rem; }
       .hero-heading { grid-area: heading; }
@@ -202,7 +211,7 @@
           <p class="eyebrow">Відновлений погляд · Краків</p>
           <h1><span class="hero-title-lead">Турбує зона навколо очей?</span><span class="hero-title-focus">Анна-Марія допоможе зрозуміти, <span class="hero-title-accent">що з цим робити.</span></span></h1>
         </div>
-        <figure class="feature-media feature-media--hero-editorial media--bleed-mobile feature-media--has-overlay" style="--media-position:50% 36%"><img src="landing-references/assets/anna-maria-laugh.jpg" alt="Анна-Марія у робочому кабінеті в Кракові" width="1170" height="1400"><figcaption class="media-overlay"><span>Анна-Марія</span><strong>Косметолог у Кракові</strong></figcaption></figure>
+        <figure class="feature-media feature-media--hero-editorial media--bleed-mobile feature-media--has-overlay" style="--media-position:50% 36%"><img src="assets/anna-maria-laugh.jpg" alt="Анна-Марія у робочому кабінеті в Кракові" width="1170" height="1400"><figcaption class="media-overlay"><span>Анна-Марія</span><strong>Косметолог у Кракові</strong></figcaption></figure>
         <div class="hero-support">
           <p class="lede">На безоплатній консультації ви дізнаєтеся, яка процедура може підійти, скільки візитів може знадобитися і скільки це коштуватиме.</p>
           <div class="hero-actions">
@@ -251,7 +260,7 @@
           <h2 id="consult-title">Що буде на консультації</h2>
           <p class="lede">Ви отримаєте конкретні відповіді замість списку випадкових процедур.</p>
         </div>
-        <figure class="feature-media feature-media--process-feature media--bleed-mobile feature-media--has-overlay" style="--media-position:50% 48%"><img src="landing-references/assets/anna-maria-treatment.jpg" alt="Анна-Марія працює з клієнткою у косметологічному кабінеті" width="1170" height="1400" loading="lazy"><figcaption class="media-overlay"><span>Спочатку - оцінка</span><strong>Потім - процедура</strong></figcaption></figure>
+        <figure class="feature-media feature-media--process-feature media--bleed-mobile feature-media--has-overlay" style="--media-position:50% 48%"><img src="assets/anna-maria-treatment.jpg" alt="Анна-Марія працює з клієнткою у косметологічному кабінеті" width="1170" height="1400" loading="lazy"><figcaption class="media-overlay"><span>Спочатку - оцінка</span><strong>Потім - процедура</strong></figcaption></figure>
         <div class="consult-details">
           <ol class="step-list">
   <li>
@@ -309,7 +318,7 @@
           <h2 id="about-title">Ваш запит особисто розбере Анна-Марія</h2>
           <p class="lede">Вона пояснює вибір процедури й не пропонує її, якщо не бачить у ній сенсу.</p>
         </div>
-        <figure class="feature-media feature-media--profile-feature media--bleed-mobile feature-media--has-overlay" style="--media-position:65% 42%"><img src="landing-references/assets/anna-maria-profile.jpg" alt="Портрет косметолога Анни-Марії" width="1170" height="1400" loading="lazy"><figcaption class="media-overlay"><span>5 років профільного навчання</span><strong>3 роки практики</strong></figcaption></figure>
+        <figure class="feature-media feature-media--profile-feature media--bleed-mobile feature-media--has-overlay" style="--media-position:65% 42%"><img src="assets/anna-maria-profile.jpg" alt="Портрет косметолога Анни-Марії" width="1170" height="1400" loading="lazy"><figcaption class="media-overlay"><span>5 років профільного навчання</span><strong>3 роки практики</strong></figcaption></figure>
         <div class="about-facts">
           <div class="fact-grid">
   <article class="fact-card">
@@ -375,7 +384,16 @@
     </section>
   </main>
 
-  <footer><div class="shell footer-inner"><span>Анна-Марія · косметолог</span><span>Краків</span></div></footer>
+  <footer><div class="shell footer-inner"><span>Анна-Марія · косметолог · Краків</span><span class="footer-actions"><a href="/privacy.html">Політика приватності</a><button class="footer-action" type="button" data-meta-settings>Налаштування Meta-аналітики</button></span></div></footer>
+
+  <aside class="meta-consent" id="meta-consent" aria-labelledby="meta-consent-title" hidden>
+    <strong id="meta-consent-title">Meta-аналітика</strong>
+    <p>Допомагає зрозуміти результативність реклами. Pixel завантажиться лише після вашого дозволу. <a href="/privacy.html">Докладніше</a>.</p>
+    <div class="meta-consent-actions">
+      <button type="button" data-meta-essential>Лише необхідні</button>
+      <button type="button" data-meta-allow>Дозволити Meta-аналітику</button>
+    </div>
+  </aside>
 
   <dialog class="lead-dialog" id="lead-dialog" aria-labelledby="lead-dialog-title">
     <div class="dialog-body">
@@ -384,9 +402,10 @@
       <h2 id="lead-dialog-title" tabindex="-1">Залиште номер для запису</h2>
       <p>Анна-Марія зв’яжеться з вами, уточнить зручний час і відповість на організаційні запитання.</p>
       <form class="lead-form" id="lead-form" novalidate>
+        <div class="honeypot" aria-hidden="true"><label for="website">Ваш сайт</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <label for="phone">Номер телефону</label>
         <div class="phone-row"><select id="phone-country" name="country" aria-label="Код країни"><option value="+48" selected>PL +48</option><option value="+380">UA +380</option></select><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="512 345 678" pattern="[0-9 ]{9,14}" required></div>
-        <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>Погоджуюся, щоб Анна-Марія зв’язалася зі мною за цим номером щодо консультації.</span></label>
+        <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>Погоджуюся, щоб Анна-Марія зв’язалася зі мною за цим номером щодо консультації. <a href="/privacy.html" target="_blank" rel="noreferrer">Політика приватності</a>.</span></label>
         <button class="button" type="submit">Залишити номер для запису</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
@@ -394,100 +413,244 @@
     </div>
   </dialog>
 
-  <script type="application/json" id="landing-config">{"version":1,"endpoint":"","demoMode":true,"neutralAngles":["direct","a01","a02","a03","a04"]}</script>
+  <script type="application/json" id="landing-config">{"version":2,"source":"restored-look","endpoint":"/api/leads","publicConfigEndpoint":"/api/public-config","viewContentEndpoint":"/api/view-content","consentVersion":"v1","demoMode":false,"neutralAngles":["direct","a01","a02","a03","a04"]}</script>
   <script>
-    (() => {
-      const config = JSON.parse(document.querySelector("#landing-config").textContent);
-      const dialog = document.querySelector("#lead-dialog");
-      const form = document.querySelector("#lead-form");
-      const phone = document.querySelector("#phone");
-      const country = document.querySelector("#phone-country");
-      const status = document.querySelector("#form-status");
-      const fallback = document.querySelector("#fallback-box");
-      const emit = (name, detail = {}) => window.dispatchEvent(new CustomEvent("anna:landing", { detail: { name, ...detail } }));
-      const showThankYou = () => {
-        form.innerHTML = `
-          <div class="fallback-box">
-            <strong>Дякую, запит прийнято.</strong><br>
-            Анна-Марія зв’яжеться з вами, щоб узгодити зручний час консультації.
-          </div>`;
-      };
+(() => {
+  const config = JSON.parse(document.querySelector("#landing-config").textContent);
+  const dialog = document.querySelector("#lead-dialog");
+  const form = document.querySelector("#lead-form");
+  const phone = document.querySelector("#phone");
+  const country = document.querySelector("#phone-country");
+  const status = document.querySelector("#form-status");
+  const fallback = document.querySelector("#fallback-box");
+  const metaConsentBox = document.querySelector("#meta-consent");
+  const params = new URLSearchParams(location.search);
+  const angle = config.neutralAngles.includes(params.get("a")) ? params.get("a") : "direct";
+  let submissionId = crypto.randomUUID();
+  let formOpenedAt = Date.now();
+  let metaReady = false;
+  let metaStarting;
+  let publicConfigPromise;
+  let serverViewContentSent = false;
+  const viewContentEventId = crypto.randomUUID();
+  const metaConsentKey = `anna_meta_consent_${config.consentVersion}`;
 
-      const open = (event) => {
-        event?.preventDefault();
-        const position = event?.currentTarget?.dataset.ctaPosition || "unknown";
-        if (!dialog.open) dialog.showModal();
-        requestAnimationFrame(() => {
-          if (matchMedia("(min-width: 48rem)").matches) phone.focus({ preventScroll: true });
-          else document.querySelector("#lead-dialog-title").focus({ preventScroll: true });
-        });
-        emit("contact_form_open", { angle: new URLSearchParams(location.search).get("a") || "direct", position });
-      };
+  const emit = (name, detail = {}) => window.dispatchEvent(new CustomEvent("anna:landing", {
+    detail: { name, ...detail },
+  }));
+  const readCookie = (name) => document.cookie.split(";").map((item) => item.trim()).find((item) => item.startsWith(`${name}=`))?.slice(name.length + 1) || "";
+  const fbc = () => {
+    const existing = readCookie("_fbc");
+    const clickId = params.get("fbclid") || "";
+    return existing || (clickId ? `fb.1.${Date.now()}.${clickId.slice(0, 180)}` : "");
+  };
+  const attribution = () => ({
+    utm_source: params.get("utm_source") || "",
+    utm_medium: params.get("utm_medium") || "",
+    utm_campaign: params.get("utm_campaign") || "",
+    utm_content: params.get("utm_content") || "",
+    utm_term: params.get("utm_term") || "",
+    campaign_id: params.get("campaign_id") || "",
+    adset_id: params.get("adset_id") || "",
+    ad_id: params.get("ad_id") || "",
+    placement: params.get("placement") || "",
+    fbp: readCookie("_fbp"),
+    fbc: fbc(),
+  });
 
-      document.querySelectorAll("[data-open-lead]").forEach((button) => button.addEventListener("click", open));
-      document.querySelector("[data-close-dialog]").addEventListener("click", () => dialog.close());
-      dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-
-      const countryRules = {
-        "+48": { digits: 9, placeholder: "512 345 678", message: "9 цифр після +48" },
-        "+380": { digits: 9, placeholder: "67 123 45 67", message: "9 цифр після +380" },
-      };
-
-      const formatPhone = () => {
-        const rule = countryRules[country.value];
-        const digits = phone.value.replace(/\D/g, "").slice(0, rule.digits);
-        phone.value = digits.replace(/(\d{3})(?=\d)/g, "$1 ");
-        phone.placeholder = rule.placeholder;
-      };
-
-      phone.addEventListener("input", formatPhone);
-      country.addEventListener("change", () => { phone.value = ""; formatPhone(); phone.focus(); });
-
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        fallback.hidden = true;
-        if (!form.reportValidity()) return;
-        const phoneDigits = phone.value.replace(/\D/g, "");
-        const rule = countryRules[country.value];
-        if (phoneDigits.length !== rule.digits) {
-          status.textContent = `Перевірте номер: потрібно ${rule.message}.`;
-          phone.focus();
-          return;
-        }
-        if (config.demoMode) {
-          showThankYou();
-          emit("lead_form_submit", { sent: false, demo: true });
-          return;
-        }
-        if (!config.endpoint) {
-          status.textContent = "Не вдалося надіслати запит. Спробуйте ще раз.";
-          fallback.hidden = false;
-          emit("lead_form_submit", { sent: false, error: "delivery_unavailable" });
-          return;
-        }
-        const button = form.querySelector("button[type='submit']");
-        button.disabled = true;
-        status.textContent = "Надсилаємо запит…";
-        try {
-          const response = await fetch(config.endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ phone: `${country.value}${phoneDigits}`, consent: true, source: "restored-look", angle: new URLSearchParams(location.search).get("a") || "direct" }),
-          });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          showThankYou();
-          emit("lead_form_submit", { sent: true });
-        } catch {
-          status.textContent = "Не вдалося передати запит.";
-          fallback.hidden = false;
-          emit("lead_form_submit", { sent: false, error: "delivery_failed" });
-        } finally {
-          button.disabled = false;
-        }
+  const readMetaChoice = () => {
+    try { return localStorage.getItem(metaConsentKey) || ""; }
+    catch { return ""; }
+  };
+  const saveMetaChoice = (choice) => {
+    try { localStorage.setItem(metaConsentKey, choice); }
+    catch { /* Consent still applies to the current page when storage is unavailable. */ }
+  };
+  const publicConfig = () => {
+    if (!publicConfigPromise) publicConfigPromise = fetch(config.publicConfigEndpoint, { headers: { Accept: "application/json" } })
+      .then(async (response) => ({ response, body: await response.json() }));
+    return publicConfigPromise;
+  };
+  const sendServerViewContent = async (metaConsent) => {
+    if (serverViewContentSent) return true;
+    try {
+      const response = await fetch(config.viewContentEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event_id: viewContentEventId,
+          event_source_url: location.href,
+          meta_consent: metaConsent === true,
+          consent_version: config.consentVersion,
+          fbp: readCookie("_fbp"),
+          fbc: fbc(),
+        }),
       });
+      if (response.ok) serverViewContentSent = true;
+      return response.ok;
+    } catch {
+      return false;
+    }
+  };
 
-      emit("landing_view", { angle: new URLSearchParams(location.search).get("a") || "direct" });
+  const installPixelBootstrap = () => {
+    if (window.fbq) return;
+    /* Meta Pixel bootstrap; the external script is requested only after consent. */
+    const fbq = window.fbq = function (...args) {
+      if (fbq.callMethod) fbq.callMethod(...args);
+      else fbq.queue.push(args);
+    };
+    if (!window._fbq) window._fbq = fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = "2.0";
+    fbq.queue = [];
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.append(script);
+  };
+
+  const enableMeta = async () => {
+    if (metaReady) return true;
+    if (metaStarting) return metaStarting;
+    metaStarting = (async () => {
+      try {
+        if (readMetaChoice() !== "allowed") return false;
+        const { response, body: metaConfig } = await publicConfig();
+        if (!response.ok || !metaConfig.tracking_enabled || !metaConfig.pixel_id) return false;
+        installPixelBootstrap();
+        window.fbq("init", metaConfig.pixel_id);
+        window.fbq("track", "PageView");
+        window.fbq("track", "ViewContent", {
+          content_name: "restored-look-landing",
+          content_category: "consultation",
+        }, { eventID: viewContentEventId });
+        metaReady = true;
+        sendServerViewContent(true);
+        return true;
+      } catch {
+        return false;
+      }
     })();
+    return metaStarting;
+  };
+
+  const setMetaChoice = (choice) => {
+    saveMetaChoice(choice);
+    metaConsentBox.hidden = true;
+    if (choice === "allowed") enableMeta();
+  };
+  document.querySelector("[data-meta-allow]").addEventListener("click", () => setMetaChoice("allowed"));
+  document.querySelector("[data-meta-essential]").addEventListener("click", () => setMetaChoice("essential"));
+  document.querySelector("[data-meta-settings]").addEventListener("click", () => { metaConsentBox.hidden = false; });
+  if (readMetaChoice() === "allowed") enableMeta();
+  else if (!readMetaChoice()) metaConsentBox.hidden = false;
+
+  if (params.get("meta_entry") === "1") {
+    const cleanUrl = new URL(location.href);
+    cleanUrl.searchParams.delete("meta_entry");
+    history.replaceState({}, "", `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
+    const sendVisibleEntry = () => {
+      if (document.visibilityState !== "visible") return;
+      setTimeout(() => {
+        if (document.visibilityState === "visible") sendServerViewContent(false);
+      }, 1_200);
+    };
+    if (document.visibilityState === "visible") sendVisibleEntry();
+    else document.addEventListener("visibilitychange", sendVisibleEntry, { once: true });
+  }
+
+  const showThankYou = () => {
+    form.innerHTML = `<div class="fallback-box"><strong>Дякую, запит прийнято.</strong><br>Анна-Марія зв’яжеться з вами, щоб узгодити зручний час консультації.</div>`;
+  };
+
+  const open = (event) => {
+    event?.preventDefault();
+    const position = event?.currentTarget?.dataset.ctaPosition || "unknown";
+    formOpenedAt = Date.now();
+    if (!dialog.open) dialog.showModal();
+    requestAnimationFrame(() => {
+      if (matchMedia("(min-width: 48rem)").matches) phone.focus({ preventScroll: true });
+      else document.querySelector("#lead-dialog-title").focus({ preventScroll: true });
+    });
+    emit("contact_form_open", { angle, position });
+  };
+
+  document.querySelectorAll("[data-open-lead]").forEach((button) => button.addEventListener("click", open));
+  document.querySelector("[data-close-dialog]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+
+  const countryRules = {
+    "+48": { digits: 9, placeholder: "512 345 678", message: "9 цифр після +48" },
+    "+380": { digits: 9, placeholder: "67 123 45 67", message: "9 цифр після +380" },
+  };
+  const formatPhone = () => {
+    const rule = countryRules[country.value];
+    const digits = phone.value.replace(/\D/g, "").slice(0, rule.digits);
+    phone.value = digits.replace(/(\d{3})(?=\d)/g, "$1 ");
+    phone.placeholder = rule.placeholder;
+  };
+  phone.addEventListener("input", formatPhone);
+  country.addEventListener("change", () => { phone.value = ""; formatPhone(); phone.focus(); });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    fallback.hidden = true;
+    if (!form.reportValidity()) return;
+    const phoneDigits = phone.value.replace(/\D/g, "");
+    const rule = countryRules[country.value];
+    if (phoneDigits.length !== rule.digits) {
+      status.textContent = `Перевірте номер: потрібно ${rule.message}.`;
+      phone.focus();
+      return;
+    }
+    if (config.demoMode) {
+      showThankYou();
+      emit("lead_form_submit", { sent: false, demo: true });
+      return;
+    }
+    const button = form.querySelector("button[type='submit']");
+    button.disabled = true;
+    status.textContent = "Надсилаємо запит…";
+    try {
+      const metaConsent = readMetaChoice() === "allowed" ? await enableMeta() : false;
+      const response = await fetch(config.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          submission_id: submissionId,
+          phone: `${country.value}${phoneDigits}`,
+          contact_consent: true,
+          meta_consent: metaConsent,
+          consent_version: config.consentVersion,
+          source: config.source,
+          angle,
+          website: form.elements.website.value,
+          elapsed_ms: Date.now() - formOpenedAt,
+          event_source_url: location.href,
+          attribution: attribution(),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || `HTTP ${response.status}`);
+      if (metaConsent && metaReady) {
+        window.fbq("track", "Lead", {}, { eventID: `lead:${submissionId}` });
+      }
+      showThankYou();
+      emit("lead_form_submit", { sent: true, meta: result.meta_status });
+    } catch {
+      status.textContent = "Не вдалося передати запит. Спробуйте ще раз — повтор не створить дубль.";
+      fallback.hidden = false;
+      emit("lead_form_submit", { sent: false, error: "delivery_failed" });
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  emit("landing_view", { angle });
+})();
+
   </script>
 </body>
 </html>
